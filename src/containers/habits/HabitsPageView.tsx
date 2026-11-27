@@ -1,13 +1,14 @@
 "use client";
 
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/react";
-import { CalendarDays, Check, Flame, RepeatIcon, Target, Trophy } from "lucide-react";
+import { CalendarDays, Check, Flame, RepeatIcon, Settings, Target, Trophy } from "lucide-react";
 import { useEffect } from "react";
 import { useAlert } from "@/providers/alert-provider";
 import { habitErrorDetails } from "./habitErrors";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { allHabitsQuery, type HabitListItem } from "./graphql/query";
 import { CreateHabitDialog } from "./CreateHabitDialog";
@@ -162,7 +163,44 @@ export function HabitsPageView() {
     <section aria-labelledby="habits-heading" className="mx-auto w-full max-w-6xl space-y-6 px-2 py-4 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 id="habits-heading" className="text-2xl font-semibold">عادت‌ها</h1>
-        <CreateHabitDialog />
+        <div className="flex items-center gap-2">
+          <CreateHabitDialog />
+          <Dialog>
+            <DialogTrigger render={<Button variant="outline" size="default" aria-label="تنظیمات عادت‌ها" title="تنظیمات عادت‌ها" />}>
+              <Settings aria-hidden="true" />
+            </DialogTrigger>
+            <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
+              <DialogHeader className="pe-8 text-start">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <DialogTitle className="flex items-center gap-2">
+                    <RepeatIcon aria-hidden="true" className="size-5 text-primary" />
+                    همهٔ عادت‌ها
+                  </DialogTitle>
+                  {!loading && !error && <Badge variant="outline">{numberFormat.format(habits.length)} عادت</Badge>}
+                </div>
+                <DialogDescription>عادت‌های ثبت‌شده را ویرایش یا حذف کنید.</DialogDescription>
+              </DialogHeader>
+              {loading ? (
+                <p role="status" className="text-sm text-muted-foreground">در حال بارگذاری عادت‌ها…</p>
+              ) : error ? (
+                <p className="text-sm text-muted-foreground">بارگذاری عادت‌ها انجام نشد.</p>
+              ) : habits.length === 0 ? (
+                <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">هنوز عادتی ثبت نشده است.</p>
+              ) : (
+                <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+                  {habits.map((habit) => (
+                    <HabitRow key={habit.id} habit={habit} showDescription action={
+                      <div className="flex shrink-0 items-center gap-1">
+                        <CreateHabitDialog habit={habit} />
+                        <DeleteHabitDialog habit={habit} />
+                      </div>
+                    } />
+                  ))}
+                </ul>
+              )}
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       {!loading && !error && (
@@ -183,16 +221,6 @@ export function HabitsPageView() {
         </dl>
       )}
 
-      {!loading && !error && (
-        <>
-          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.weekStart}
-            period="week" saving={saving} onToggle={toggleCompletion} />
-          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.monthStart}
-            period="month" saving={saving} onToggle={toggleCompletion} />
-        </>
-      )}
-
-      <div className={`grid items-start gap-4 ${!loading && !error ? "lg:grid-cols-2" : ""}`}>
       {!loading && !error && (
         <section aria-labelledby="today-habits-heading" className="min-w-0 space-y-3">
           <div className="flex min-h-8 items-center justify-between gap-2">
@@ -223,14 +251,15 @@ export function HabitsPageView() {
         </section>
       )}
 
-      <section aria-labelledby="all-habits-heading" className="min-w-0 space-y-3">
-      <div className="flex min-h-8 items-center justify-between gap-2">
-        <h2 id="all-habits-heading" className="flex items-center gap-2 text-lg font-semibold">
-          <RepeatIcon aria-hidden="true" className="size-5 text-primary" />
-          همهٔ عادت‌ها
-        </h2>
-        {!loading && !error && <Badge variant="outline">{numberFormat.format(habits.length)} عادت</Badge>}
-      </div>
+      {!loading && !error && (
+        <>
+          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.weekStart}
+            period="week" saving={saving} onToggle={toggleCompletion} />
+          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.monthStart}
+            period="month" saving={saving} onToggle={toggleCompletion} />
+        </>
+      )}
+
       {loading ? (
         <div role="status" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <span className="sr-only">در حال بارگذاری عادت‌ها</span>
@@ -245,25 +274,7 @@ export function HabitsPageView() {
             تلاش دوباره
           </Button>
         </div>
-      ) : habits.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-14 text-center">
-          <RepeatIcon aria-hidden="true" className="size-7 text-muted-foreground" />
-          <p>هنوز عادتی ثبت نشده است.</p>
-        </div>
-      ) : (
-        <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-          {habits.map((habit) => (
-            <HabitRow key={habit.id} habit={habit} showDescription action={
-              <div className="flex shrink-0 items-center gap-1">
-                <CreateHabitDialog habit={habit} />
-                <DeleteHabitDialog habit={habit} />
-              </div>
-            } />
-          ))}
-        </ul>
-      )}
-      </section>
-      </div>
+      ) : null}
     </section>
   );
 }
