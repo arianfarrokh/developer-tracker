@@ -498,6 +498,7 @@ export function TrackerCard({
               <DatePicker
                 date={newItemDate}
                 onSelect={setNewItemDate}
+                disablePast
               />
               <Button
                 type="button"

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { format } from "date-fns";
+import { format, startOfToday } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,6 +17,7 @@ interface DatePickerProps {
   onSelect?: (date: Date | undefined) => void;
   placeholder?: string;
   className?: string;
+  disablePast?: boolean;
 }
 
 export function DatePicker({
@@ -24,6 +25,7 @@ export function DatePicker({
   onSelect,
   placeholder = "Pick a date",
   className,
+  disablePast = false,
 }: DatePickerProps) {
   return (
     <Popover>
@@ -44,6 +46,7 @@ export function DatePicker({
         <Calendar
           mode="single"
           selected={date}
+          disabled={disablePast ? { before: startOfToday() } : undefined}
           onSelect={onSelect}
         />
       </PopoverContent>

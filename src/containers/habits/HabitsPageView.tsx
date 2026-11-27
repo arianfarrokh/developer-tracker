@@ -1,15 +1,20 @@
 "use client";
 
-import { useQuery } from "@apollo/client/react";
-import { CalendarDays, Flame, RepeatIcon, Target, Trophy } from "lucide-react";
+import { useApolloClient, useMutation, useQuery } from "@apollo/client/react";
+import { CalendarDays, Check, Flame, RepeatIcon, Target, Trophy } from "lucide-react";
+import { useEffect } from "react";
+import { useAlert } from "@/providers/alert-provider";
+import { habitErrorDetails } from "./habitErrors";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { allHabitsQuery, type HabitListItem } from "./graphql/query";
 import { CreateHabitDialog } from "./CreateHabitDialog";
-import { weekdayLabels } from "./weekdays";
-import { WeeklyOverview } from "./WeeklyOverview";
+import { DeleteHabitDialog } from "./DeleteHabitDialog";
+import { getWeekStart, weekdayLabels } from "./weekdays";
+import { HabitCalendarOverview } from "./HabitCalendarOverview";
+import { completeHabitMutation, undoHabitCompletionMutation } from "./graphql/mutation";
 
 const statusLabels = {
   ACTIVE: "فعال",
@@ -37,9 +42,19 @@ function formatSchedule({ frequency, days, targetOccurrences }: HabitListItem["s
   }
 }
 
-function HabitRow({ habit, showDescription = false }: { habit: HabitListItem; showDescription?: boolean }) {
+function HabitRow({ habit, showDescription = false, action }: {
+  habit: HabitListItem;
+  showDescription?: boolean;
+  action?: React.ReactNode;
+}) {
   const measurable = habit.targetType === "MEASURABLE" && habit.targetValue !== null;
   const Icon = measurable ? Target : RepeatIcon;
+  const streakUnit = {
+    DAILY: "روز",
+    SPECIFIC_DAYS: "نوبت",
+    TIMES_PER_WEEK: "هفته",
+    TIMES_PER_MONTH: "ماه",
+  }[habit.schedule.frequency];
 
   return (
     <li className="flex items-start gap-3 px-4 py-3 sm:items-center">
@@ -57,27 +72,86 @@ function HabitRow({ habit, showDescription = false }: { habit: HabitListItem; sh
         {showDescription && habit.description && (
           <p className="wrap-anywhere text-xs leading-relaxed text-muted-foreground"><bdi>{habit.description}</bdi></p>
         )}
+        {showDescription && habit.longestStreak > 0 && (
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="inline-flex items-center gap-1 rounded-md bg-orange-500/10 px-2 py-1 text-orange-400">
+              <Flame aria-hidden="true" className="size-3" />
+              تداوم فعلی {numberFormat.format(habit.currentStreak)} {streakUnit}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-1 text-amber-400">
+              <Trophy aria-hidden="true" className="size-3" />
+              رکورد {numberFormat.format(habit.longestStreak)} {streakUnit}
+            </span>
+          </div>
+        )}
       </div>
       {showDescription && (
         <Badge variant={habit.status === "ACTIVE" ? "secondary" : "outline"}>
           {statusLabels[habit.status]}
         </Badge>
       )}
+      {action}
     </li>
   );
 }
 
 export function HabitsPageView() {
-  const { data, error, loading, refetch } = useQuery(allHabitsQuery);
-  const habits = data?.allHabits ?? [];
-  const activeHabits = habits.filter(({ status }) => status === "ACTIVE");
   const now = new Date();
   const today = tehranDate.format(now);
+  const variables = { weekStart: getWeekStart(today), monthStart: `${today.slice(0, 7)}-01` };
+  const client = useApolloClient();
+  const { data, error, loading, refetch } = useQuery(allHabitsQuery, {
+    variables,
+  });
+  const [completeHabit, { loading: completing }] = useMutation(completeHabitMutation);
+  const [undoCompletion, { loading: undoing }] = useMutation(undoHabitCompletionMutation);
+  const saving = completing || undoing;
+  const { success, error: showError } = useAlert();
+  useEffect(() => {
+    if (error) showError("بارگذاری عادت‌ها انجام نشد.");
+  }, [error, showError]);
+  const habits = data?.allHabits ?? [];
+  const activeHabits = habits.filter(({ status }) => status === "ACTIVE");
   const weekday = tehranWeekday.format(now).toUpperCase();
   const todayHabits = activeHabits.filter(({ startDate, schedule }) =>
     startDate <= today && (schedule.frequency === "DAILY" ||
       (schedule.frequency === "SPECIFIC_DAYS" && schedule.days.includes(weekday))),
   );
+  const completedCount = todayHabits.filter(({ completedDates }) => completedDates.includes(today)).length;
+
+  async function toggleCompletion(habit: HabitListItem, date: string) {
+    if (saving) return;
+    const isCompleted = habit.completedDates.includes(date);
+    const options = { variables: { input: { habitId: habit.id, date } } };
+    try {
+      const payload = isCompleted
+        ? (await undoCompletion(options)).data?.undoHabitCompletion
+        : (await completeHabit(options)).data?.completeHabit;
+      if (!payload?.result) {
+        showError("تغییر وضعیت عادت ناموفق بود.", habitErrorDetails(payload?.errors));
+        return;
+      }
+      const { currentStreak, currentStreakDates, streakBreakDates, graceDates, longestStreak } = payload.result;
+      client.cache.updateQuery({ query: allHabitsQuery, variables }, (cached) =>
+        cached && {
+          allHabits: cached.allHabits.map((item) => item.id !== habit.id ? item : {
+            ...item,
+            currentStreak,
+            currentStreakDates,
+            streakBreakDates,
+            graceDates,
+            longestStreak,
+            completedDates: isCompleted
+              ? item.completedDates.filter((completedDate) => completedDate !== date)
+              : [...new Set([...item.completedDates, date])],
+          }),
+        },
+      );
+      success(isCompleted ? "ثبت انجام عادت لغو شد." : "انجام عادت ثبت شد.");
+    } catch {
+      showError("تغییر وضعیت عادت ناموفق بود. دوباره تلاش کنید.");
+    }
+  }
   const summary = [
     { label: "عادت‌های فعال", value: activeHabits.length, Icon: RepeatIcon, color: "bg-primary/10 text-primary" },
     { label: "بیشترین تداوم فعلی", value: activeHabits.reduce((max, habit) => Math.max(max, habit.currentStreak), 0), Icon: Flame, color: "bg-orange-500/10 text-orange-400" },
@@ -90,8 +164,6 @@ export function HabitsPageView() {
         <h1 id="habits-heading" className="text-2xl font-semibold">عادت‌ها</h1>
         <CreateHabitDialog />
       </div>
-
-      {!loading && !error && <WeeklyOverview habits={activeHabits} today={today} />}
 
       {!loading && !error && (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -111,6 +183,15 @@ export function HabitsPageView() {
         </dl>
       )}
 
+      {!loading && !error && (
+        <>
+          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.weekStart}
+            period="week" saving={saving} onToggle={toggleCompletion} />
+          <HabitCalendarOverview habits={activeHabits} today={today} start={variables.monthStart}
+            period="month" saving={saving} onToggle={toggleCompletion} />
+        </>
+      )}
+
       <div className={`grid items-start gap-4 ${!loading && !error ? "lg:grid-cols-2" : ""}`}>
       {!loading && !error && (
         <section aria-labelledby="today-habits-heading" className="min-w-0 space-y-3">
@@ -119,12 +200,21 @@ export function HabitsPageView() {
                 <CalendarDays aria-hidden="true" className="size-5 text-primary" />
                 عادت‌های امروز
               </h2>
-              <Badge variant="outline">{numberFormat.format(todayHabits.length)} عادت</Badge>
+              <Badge variant="outline">
+                {numberFormat.format(completedCount)} از {numberFormat.format(todayHabits.length)} انجام شد
+              </Badge>
           </div>
           <div className="overflow-hidden rounded-xl border border-border bg-card">
           {todayHabits.length ? (
             <ul className="divide-y divide-border">
-              {todayHabits.map((habit) => <HabitRow key={habit.id} habit={habit} />)}
+              {todayHabits.map((habit) => (
+                <HabitRow key={habit.id} habit={habit} action={
+                  <Button type="button" variant="outline" size="sm" disabled={saving}
+                    aria-pressed={habit.completedDates.includes(today)} onClick={() => void toggleCompletion(habit, today)}>
+                    <Check aria-hidden="true" /> {habit.completedDates.includes(today) ? "لغو انجام" : "ثبت انجام"}
+                  </Button>
+                } />
+              ))}
             </ul>
           ) : (
             <p className="px-4 py-6 text-sm text-muted-foreground">برای امروز عادتی با برنامهٔ روزانه یا روزهای مشخص وجود ندارد.</p>
@@ -150,7 +240,7 @@ export function HabitsPageView() {
         </div>
       ) : error ? (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-5">
-          <p role="alert" className="text-sm">بارگذاری عادت‌ها انجام نشد.</p>
+          <p className="text-sm">بارگذاری عادت‌ها انجام نشد.</p>
           <Button variant="outline" size="sm" onClick={() => void refetch().catch(() => {})}>
             تلاش دوباره
           </Button>
@@ -162,7 +252,14 @@ export function HabitsPageView() {
         </div>
       ) : (
         <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-          {habits.map((habit) => <HabitRow key={habit.id} habit={habit} showDescription />)}
+          {habits.map((habit) => (
+            <HabitRow key={habit.id} habit={habit} showDescription action={
+              <div className="flex shrink-0 items-center gap-1">
+                <CreateHabitDialog habit={habit} />
+                <DeleteHabitDialog habit={habit} />
+              </div>
+            } />
+          ))}
         </ul>
       )}
       </section>
