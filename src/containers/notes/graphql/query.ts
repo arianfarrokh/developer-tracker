@@ -1,6 +1,6 @@
 import { SingleData } from "@/graphql/query-types";
 import { gql, TypedDocumentNode } from "@apollo/client";
-import { AllNotesQueryResultType } from "./type";
+import { AllNotesQueryResultType } from "../type";
 
 export const allNotesQuery: TypedDocumentNode<
   SingleData<AllNotesQueryResultType[]>
