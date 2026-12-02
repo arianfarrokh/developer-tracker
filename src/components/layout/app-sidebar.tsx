@@ -7,7 +7,6 @@ import {
   CalendarIcon,
   TargetIcon,
   RepeatIcon,
-  GraduationCapIcon,
   StickyNoteIcon,
   SettingsIcon,
 } from "lucide-react";
@@ -31,7 +30,6 @@ const navItems = [
   { title: "تقویم", href: "/calendar", icon: CalendarIcon },
   { title: "اهداف", href: "/goals", icon: TargetIcon },
   { title: "عادت‌ها", href: "/habits", icon: RepeatIcon },
-  { title: "یادگیری", href: "/learning", icon: GraduationCapIcon },
   { title: "یادداشت‌ها", href: "/notes", icon: StickyNoteIcon },
   { title: "تنظیمات", href: "/settings", icon: SettingsIcon },
 ] as const;

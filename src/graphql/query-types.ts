@@ -1,8 +1,5 @@
-import { GraphQLCursorOrderClause } from "@/hooks/useGraphQLCursorPaginationQuery";
-import { GridPaginationModel } from "@mui/x-data-grid";
-
 export interface MutationError {
-  code: string;
+  code?: string;
   message: string;
 }
 
@@ -67,7 +64,7 @@ export interface PaginationVariable {
   before?: string | null;
   after?: string | null;
   /** GraphQL variable; enums are serialized as strings in JSON, e.g. `"DESC"` for `DESC`. */
-  order?: GraphQLCursorOrderClause[] | null;
+  order?: Record<string, SortType>[] | null;
   where?: unknown | null;
 }
 export interface AllRowQuery<QueryType> {
@@ -79,7 +76,7 @@ export interface AllRowQueryNoPaginate<QueryType> {
 
 export type RefetchQueryModel<TVariable> = {
   variable: TVariable;
-  paginationModel: GridPaginationModel;
+  paginationModel: { page: number; pageSize: number };
 };
 const pageSize = 10;
 

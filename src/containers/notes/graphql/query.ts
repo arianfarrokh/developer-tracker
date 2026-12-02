@@ -17,3 +17,20 @@ export const allNotesQuery: TypedDocumentNode<
     }
   }
 `;
+
+export const noteByIdQuery: TypedDocumentNode<
+  SingleData<AllNotesQueryResultType | null>,
+  { id: string }
+> = gql`
+  query noteById($id: UUID!) {
+    result: noteById(id: $id) {
+      id
+      title
+      content
+      isPinned
+      projectId
+      createdAt
+      updatedAt
+    }
+  }
+`;

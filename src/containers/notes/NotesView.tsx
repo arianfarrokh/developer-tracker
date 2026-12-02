@@ -1,18 +1,21 @@
 "use client";
 import { useQuery } from "@apollo/client/react";
-import { Button } from "@base-ui/react";
+import Link from "next/link";
 import { NotebookPen, Plus } from "lucide-react";
+import { useState } from "react";
 import { allNotesQuery } from "./graphql/query";
 import { AllNotesQueryResultType } from "./type";
 import { NoteCard } from "./ui/NoteCard";
+import { DeleteNoteDialog } from "./ui/DeleteNoteDialog";
 
 export default function NoteView() {
+  const [deletedNoteIds, setDeletedNoteIds] = useState<string[]>([]);
   const { data } = useQuery(allNotesQuery, {
     fetchPolicy: "no-cache",
   });
 
-  const notes = data?.result ?? [];
-  const sortedNotes = [...notes].sort(
+  const notes = (data?.result ?? []).filter(({ id }) => !deletedNoteIds.includes(id));
+  const sortedNotes = notes.sort(
     (a: AllNotesQueryResultType, b: AllNotesQueryResultType) =>
       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
@@ -30,23 +33,27 @@ export default function NoteView() {
             <p className="text-sm text-muted-foreground">{notes.length} یادداشت</p>
           )}
         </div>
-        <Button
-          type="button"
+        <Link
+          href="/notes/new"
           className="flex shrink-0 flex-col items-start gap-1 self-start rounded-sm text-sm font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-primary sm:self-auto"
         >
           <Plus className="size-4" aria-hidden="true" />
           یادداشت جدید
-        </Button>
+        </Link>
       </header>
       <section>
         <div className="flex space-x-4">
-          {sortedNotes ? (
-            sortedNotes.map((item, index) => (
-              <NoteCard title={item.title} key={index} />
-            ))
-          ) : (
-            <div>note found</div>
-          )}
+          {sortedNotes.map((item) => (
+            <NoteCard
+              key={item.id}
+              title={item.title}
+              href={`/notes/${item.id}/edit`}
+              actions={<DeleteNoteDialog note={item} onDeleted={(id) => {
+                setDeletedNoteIds((ids) => [...ids, id]);
+              }} />}
+            />
+          ))}
+          {data && sortedNotes.length === 0 && <p>هنوز یادداشتی وجود ندارد.</p>}
         </div>
       </section>
     </main>

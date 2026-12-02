@@ -1,7 +1,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
+import { Pencil, Zap } from "lucide-react";
 import styles from "./NoteCard.module.css";
 
 export type NoteCardProps = {
@@ -11,6 +11,7 @@ export type NoteCardProps = {
   timestamp?: string;
   icon?: ReactNode;
   href?: string;
+  actions?: ReactNode;
 };
 
 export function NoteCard({
@@ -20,22 +21,31 @@ export function NoteCard({
   timestamp = "۲۵ دقیقه پیش",
   icon = <Zap size={28} fill="currentColor" />,
   href,
+  actions,
 }: NoteCardProps) {
-  const arrow = <ArrowRight size={19} aria-hidden="true" />;
-
   return (
     <article className={styles.card} dir="rtl">
-      <span className={styles.icon} aria-hidden="true">{icon}</span>
+      {(href || actions) && (
+        <div className={styles.actions}>
+          {href && (
+            <Link
+              href={href}
+              className="inline-flex size-8 items-center justify-center rounded-lg text-violet-100 hover:bg-white/10 focus-visible:outline-2"
+              title="ویرایش یادداشت"
+              aria-label={`ویرایش یادداشت ${title}`}
+            >
+              <Pencil className="size-4" aria-hidden="true" />
+            </Link>
+          )}
+          {actions}
+        </div>
+      )}
       <div className={styles.body}>
         <h3 dir="auto">{title}</h3>
         <p dir="auto">{description}</p>
       </div>
+      <span className={styles.icon} aria-hidden="true">{icon}</span>
       <div className={styles.footer}>
-        {href ? (
-          <Link className={styles.arrow} href={href} aria-label={title}>{arrow}</Link>
-        ) : (
-          <span className={styles.arrow} aria-hidden="true">{arrow}</span>
-        )}
         <span className={styles.timestamp} dir="auto">{timestamp}</span>
         <bdi className={styles.tag}>{tag}</bdi>
       </div>
