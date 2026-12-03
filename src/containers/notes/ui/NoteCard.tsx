@@ -30,7 +30,7 @@ export function NoteCard({
           {href && (
             <Link
               href={href}
-              className="inline-flex size-8 items-center justify-center rounded-lg text-violet-100 hover:bg-white/10 focus-visible:outline-2"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-foreground hover:bg-accent focus-visible:outline-2"
               title="ویرایش یادداشت"
               aria-label={`ویرایش یادداشت ${title}`}
             >

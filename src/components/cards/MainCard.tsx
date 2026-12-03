@@ -4,8 +4,6 @@ import { TiPin, TiPinOutline } from "react-icons/ti";
 import { CustomProgress } from "../progress/CustomProgress";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
-import { colors } from "@/lib/color";
-const brandPurple = colors.primary.DEFAULT;
 
 const STATUS_LABELS: Record<string, string> = {
   ACTIVE: "فعال",
@@ -16,10 +14,10 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  ACTIVE: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  PLANNING: "border-violet-500/30 bg-violet-500/10 text-violet-400",
-  PAUSED: "border-amber-500/30 bg-amber-500/10 text-amber-400",
-  DONE: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+  ACTIVE: "border-info/30 bg-info/10 text-info",
+  PLANNING: "border-border bg-muted text-muted-foreground",
+  PAUSED: "border-warning/30 bg-warning/10 text-warning",
+  DONE: "border-success/30 bg-success/10 text-success",
   ARCHIVED: "border-muted-foreground/30 bg-muted/50 text-muted-foreground",
 };
 
@@ -72,7 +70,7 @@ export default function MainCard({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         aria-hidden
         style={{
-          background: `linear-gradient(135deg, ${color ?? brandPurple}08 0%, transparent 55%)`,
+          background: `linear-gradient(135deg, color-mix(in srgb, ${color ?? "var(--primary)"} 3%, transparent) 0%, transparent 55%)`,
         }}
       />
 
@@ -102,8 +100,7 @@ export default function MainCard({
           >
             {isPinned ? (
               <TiPin
-                className="size-4 shrink-0 transition-colors"
-                style={{ color: brandPurple }}
+                className="size-4 shrink-0 text-primary transition-colors"
                 aria-hidden={false}
                 title="سنجاق شده"
               />

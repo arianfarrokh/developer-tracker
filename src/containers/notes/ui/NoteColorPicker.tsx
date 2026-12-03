@@ -65,7 +65,7 @@ export function NoteColorPicker({
       >
         <span
           aria-hidden="true"
-          className="size-3.5 rounded-sm border border-slate-400/50"
+          className="size-3.5 rounded-sm border border-ring"
           style={{ backgroundColor: color ?? defaultColor }}
         />
         {label}

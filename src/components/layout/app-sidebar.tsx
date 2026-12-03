@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboardIcon,
   FolderKanbanIcon,
@@ -35,6 +36,8 @@ const navItems = [
 ] as const;
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar side="right">
       <SidebarHeader>
@@ -62,7 +65,8 @@ export function AppSidebar() {
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
-                    render={<Link href={item.href} />}
+                    isActive={pathname === item.href || pathname.startsWith(item.href + "/")}
+                    render={<Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} />}
                     tooltip={item.title}
                   >
                     <item.icon />

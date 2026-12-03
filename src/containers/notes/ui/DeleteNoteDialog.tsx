@@ -56,7 +56,7 @@ export function DeleteNoteDialog({
     }}>
       <AlertDialogTrigger render={
         <Button type="button" variant="ghost" size="icon" disabled={disabled}
-          className="text-red-300" title="حذف یادداشت" aria-label={`حذف یادداشت ${note.title}`} />
+          className="text-destructive" title="حذف یادداشت" aria-label={`حذف یادداشت ${note.title}`} />
       }>
         <Trash2 aria-hidden="true" />
       </AlertDialogTrigger>

@@ -59,7 +59,7 @@ function HabitRow({ habit, showDescription = false, action }: {
 
   return (
     <li className="flex items-start gap-3 px-4 py-3 sm:items-center">
-      <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${measurable ? "bg-violet-500/15 text-violet-400" : "bg-indigo-500/15 text-indigo-400"}`}>
+      <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${measurable ? "bg-info/15 text-info" : "bg-accent text-accent-foreground"}`}>
         <Icon aria-hidden="true" className="size-5" />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
@@ -79,7 +79,7 @@ function HabitRow({ habit, showDescription = false, action }: {
               <Flame aria-hidden="true" className="size-3" />
               تداوم فعلی {numberFormat.format(habit.currentStreak)} {streakUnit}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-1 text-amber-400">
+            <span className="inline-flex items-center gap-1 rounded-md bg-warning/10 px-2 py-1 text-warning">
               <Trophy aria-hidden="true" className="size-3" />
               رکورد {numberFormat.format(habit.longestStreak)} {streakUnit}
             </span>
@@ -156,7 +156,7 @@ export function HabitsPageView() {
   const summary = [
     { label: "عادت‌های فعال", value: activeHabits.length, Icon: RepeatIcon, color: "bg-primary/10 text-primary" },
     { label: "بیشترین تداوم فعلی", value: activeHabits.reduce((max, habit) => Math.max(max, habit.currentStreak), 0), Icon: Flame, color: "bg-orange-500/10 text-orange-400" },
-    { label: "رکورد تداوم", value: habits.reduce((max, habit) => Math.max(max, habit.longestStreak), 0), Icon: Trophy, color: "bg-amber-500/10 text-amber-400" },
+    { label: "رکورد تداوم", value: habits.reduce((max, habit) => Math.max(max, habit.longestStreak), 0), Icon: Trophy, color: "bg-warning/10 text-warning" },
   ];
 
   return (

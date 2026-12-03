@@ -96,11 +96,10 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                   <div
                     key={event.id}
                     className={cn(
-                      "text-xs p-1 rounded text-white cursor-pointer group relative",
-                      event.category === "work" && "bg-blue-500",
-                      event.category === "personal" && "bg-green-500",
-                      event.category === "health" && "bg-red-500",
-                      event.category === "other" && "bg-gray-500",
+                      "text-xs p-1 rounded bg-muted text-foreground cursor-pointer group relative",
+                      event.category === "work" && "bg-info/15 text-info",
+                      event.category === "personal" && "bg-success/15 text-success",
+                      event.category === "health" && "bg-destructive/15 text-destructive",
                     )}
                   >
                     <div className="truncate">{event.title}</div>
@@ -108,7 +107,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-4 w-4 p-0 text-white hover:bg-white/20"
+                        className="h-4 w-4 p-0 text-inherit hover:bg-accent"
                         onClick={(e) => {
                           e.stopPropagation()
                           onEditEvent(event)
@@ -119,7 +118,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-4 w-4 p-0 text-white hover:bg-white/20"
+                        className="h-4 w-4 p-0 text-inherit hover:bg-accent"
                         onClick={(e) => {
                           e.stopPropagation()
                           onDeleteEvent(event.id)
@@ -133,7 +132,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                 {allDayEvents.length === 0 && (
                   <Button
                     variant="ghost"
-                    className="w-full h-8 text-xs text-muted-foreground hover:bg-emerald-50"
+                    className="w-full h-8 text-xs text-muted-foreground hover:bg-accent"
                     onClick={() => onCreateEvent(day)}
                   >
                     افزودن رویداد
@@ -161,7 +160,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                 return (
                   <Card
                     key={`${hour}-${dayIndex}`}
-                    className="p-1 min-h-[50px] cursor-pointer hover:bg-emerald-50 transition-colors"
+                    className="p-1 min-h-[50px] cursor-pointer hover:bg-accent transition-colors"
                     onClick={() => handleTimeSlotClick(day, hour)}
                   >
                     <div className="space-y-1">
@@ -169,11 +168,10 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                         <div
                           key={event.id}
                           className={cn(
-                            "text-xs p-1 rounded text-white cursor-pointer group relative",
-                            event.category === "work" && "bg-blue-500",
-                            event.category === "personal" && "bg-green-500",
-                            event.category === "health" && "bg-red-500",
-                            event.category === "other" && "bg-gray-500",
+                            "text-xs p-1 rounded bg-muted text-foreground cursor-pointer group relative",
+                            event.category === "work" && "bg-info/15 text-info",
+                            event.category === "personal" && "bg-success/15 text-success",
+                            event.category === "health" && "bg-destructive/15 text-destructive",
                           )}
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -187,7 +185,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-4 w-4 p-0 text-white hover:bg-white/20"
+                              className="h-4 w-4 p-0 text-inherit hover:bg-accent"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 onEditEvent(event)
@@ -198,7 +196,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-4 w-4 p-0 text-white hover:bg-white/20"
+                              className="h-4 w-4 p-0 text-inherit hover:bg-accent"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 onDeleteEvent(event.id)

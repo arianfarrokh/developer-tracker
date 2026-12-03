@@ -11,13 +11,14 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { colors } from "@/lib/color";
 import { useAlert } from "@/providers/alert-provider";
 import { createNoteMutation, updateNoteMutation } from "./graphql/mutation";
 import type { AllNotesQueryResultType } from "./type";
 import { DeleteNoteDialog } from "./ui/DeleteNoteDialog";
 import { NoteColorPicker } from "./ui/NoteColorPicker";
 
-const styleSelectClass = "rounded-md border border-slate-700 bg-[#181c2c] px-2 py-1 text-sm text-slate-100";
+const styleSelectClass = "rounded-md border border-border bg-muted px-2 py-1 text-sm text-foreground";
 const saveErrorMessage = "ذخیرهٔ یادداشت انجام نشد. دوباره تلاش کنید.";
 
 function readNoteContent(content?: string): JSONContent | undefined {
@@ -61,7 +62,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
         role: "textbox",
         "aria-multiline": "true",
         "aria-label": "متن یادداشت",
-        class: "min-h-80 space-y-4 rounded-lg px-2 py-4 text-sm leading-7 outline-none focus-visible:ring-1 focus-visible:ring-violet-400/50 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ms-6 [&_h1]:text-2xl [&_h2]:text-lg [&_h2]:font-bold [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-violet-400 [&_blockquote]:ps-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-slate-700 [&_pre]:bg-slate-950/60 [&_pre]:p-4 [&_pre]:text-left [&_pre]:[direction:ltr] [&_code]:text-violet-200",
+        class: "min-h-80 space-y-4 rounded-lg px-2 py-4 text-sm leading-7 outline-none focus-visible:ring-1 focus-visible:ring-ring/50 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ms-6 [&_h1]:text-2xl [&_h2]:text-lg [&_h2]:font-bold [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-ring [&_blockquote]:ps-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-background [&_pre]:p-4 [&_pre]:text-left [&_pre]:[direction:ltr] [&_code]:text-primary",
       },
     },
   });
@@ -148,18 +149,18 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
 
   return (
     <div dir="rtl" className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-2 sm:px-6 lg:px-8">
-      <form onSubmit={handleSubmit} noValidate aria-labelledby="new-note-heading" className="flex min-w-0 flex-1 flex-col rounded-xl border border-slate-700/80 bg-[#131727] p-3 text-slate-100 shadow-xl shadow-black/15 sm:p-5">
-        <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
+      <form onSubmit={handleSubmit} noValidate aria-labelledby="new-note-heading" className="flex min-w-0 flex-1 flex-col rounded-xl border border-border bg-card p-3 text-foreground shadow-xl shadow-black/15 sm:p-5">
+        <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <h1 id="new-note-heading" className="text-xl font-semibold">
             {note ? "ویرایش یادداشت" : "یادداشت جدید"}
           </h1>
           <div className="flex items-center gap-3">
             {note && <DeleteNoteDialog note={note} disabled={saving} onDeleted={() => router.replace("/notes")} />}
-            <Link href="/notes" className="rounded-md px-2 py-1.5 text-sm text-slate-300 hover:bg-slate-700 focus-visible:outline">
+            <Link href="/notes" className="rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent focus-visible:outline">
               <X className="me-1 inline-block size-4" aria-hidden="true" />
               انصراف
             </Link>
-            <Button type="submit" className="bg-violet-500 px-4 font-medium text-white hover:bg-violet-600" disabled={!editor || saving}>
+            <Button type="submit" className="px-4" disabled={!editor || saving}>
               <Check aria-hidden="true" />
               {saving ? "در حال ذخیره…" : note ? "ذخیره تغییرات" : "ذخیره یادداشت"}
             </Button>
@@ -168,13 +169,13 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
         <div className="mb-5 space-y-2">
           <label htmlFor="note-title" className="flex items-center gap-2 text-sm font-medium">
             عنوان یادداشت
-            <span className="text-xs font-normal text-violet-300">الزامی</span>
+            <span className="text-xs font-normal text-muted-foreground">الزامی</span>
           </label>
           <Input
             ref={titleInput}
             id="note-title"
             placeholder="مثلاً تنظیمات API پروژه"
-            className="h-11 border-slate-700 bg-slate-950/30 px-3 text-slate-100 placeholder:text-slate-400"
+            className="h-11 border-border dark:bg-muted px-3 text-foreground placeholder:text-muted-foreground"
             value={title}
             onChange={(event) => {
               const nextTitle = event.target.value;
@@ -185,11 +186,11 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
             aria-invalid={titleError}
           />
         </div>
-        <div role="group" aria-label="قالب‌بندی متن" className="flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-white/3 p-1.5">
+        <div role="group" aria-label="قالب‌بندی متن" className="flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-border bg-muted p-1.5">
           <select
             aria-label="نوع متن"
             disabled={!editor}
-            className="border-e border-slate-700 bg-[#181c2c] px-2 py-1 text-sm text-slate-100"
+            className="border-e border-border bg-muted px-2 py-1 text-sm text-foreground"
             value={active?.heading ? "heading" : "paragraph"}
             onChange={(event) => {
               const chain = editor?.chain().focus();
@@ -220,7 +221,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
           <NoteColorPicker
             label="رنگ متن"
             color={active?.textStyle?.color}
-            defaultColor="#f8fafc"
+            defaultColor={colors.text.primary}
             disabled={!editor}
             onOpen={rememberColorSelection}
             onChange={(color) => changeColor("text", color)}
@@ -228,7 +229,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
           <NoteColorPicker
             label="رنگ پس‌زمینه"
             color={active?.textStyle?.backgroundColor}
-            defaultColor="#581c87"
+            defaultColor={colors.background.input}
             resetLabel="بدون پس‌زمینه"
             disabled={!editor}
             onOpen={rememberColorSelection}
@@ -237,7 +238,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
           {tools.map(({ label, icon: Icon, active, run }) => (
             <Button key={label} type="button" variant="ghost" size="icon"
               disabled={!editor} aria-label={label} title={label} aria-pressed={Boolean(active)}
-              className="text-slate-200 aria-pressed:bg-violet-400/20 aria-pressed:text-violet-200"
+              className="text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground"
               onMouseDown={(event) => event.preventDefault()} onClick={run}>
               <Icon className="size-5" aria-hidden="true" />
             </Button>

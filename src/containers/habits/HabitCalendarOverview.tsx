@@ -7,7 +7,7 @@ const numberFormat = new Intl.NumberFormat("fa-IR");
 const dateFormat = new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeZone: "UTC" });
 const monthFormat = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", { month: "long", year: "numeric", timeZone: "UTC" });
 const weekdayFormat = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" });
-const rowSurface = "border-y border-violet-300/20 bg-[#17172c]";
+const rowSurface = "border-y border-border bg-card";
 const dayCell = `${rowSurface} relative isolate text-center last:rounded-e-2xl last:border-e`;
 const marker = "relative z-10 inline-flex size-8 items-center justify-center rounded-[10px] border align-middle";
 
@@ -46,7 +46,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
   const headingId = `${period}-overview-heading`;
 
   return (
-    <section aria-labelledby={headingId} className={`min-w-0 space-y-3 ${monthly ? "rounded-2xl border border-violet-300/25 bg-card/65 p-3 shadow-[0_8px_28px_#00000050,0_0_18px_#8b5cf622] sm:p-5" : ""}`}>
+    <section aria-labelledby={headingId} className={`min-w-0 space-y-3 ${monthly ? "rounded-2xl border border-border bg-card p-3 sm:p-5" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={headingId} className="flex items-center gap-2 text-lg font-semibold">
           <CalendarDays aria-hidden="true" className="size-5 text-primary" />
@@ -54,16 +54,16 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
           {monthly && <span className="text-sm font-normal text-muted-foreground">{monthFormat.format(firstDate)}</span>}
         </h2>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2"><Check aria-hidden="true" className="size-3 text-violet-300" /> انجام‌شده</span>
-          <span className="flex items-center gap-2"><Flame aria-hidden="true" className="size-3 fill-current text-yellow-400" /> تداوم فعلی</span>
-          <span className="flex items-center gap-2"><X aria-hidden="true" className="size-3 text-red-400" /> قطع تداوم</span>
-          <span className="flex items-center gap-2"><Snowflake aria-hidden="true" className="size-3 text-sky-400" /> نوبت ازدست‌رفته، دارای سهمیهٔ ارفاق</span>
-          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-violet-500" /> قابل ثبت</span>
+          <span className="flex items-center gap-2"><Check aria-hidden="true" className="size-3 text-success" /> انجام‌شده</span>
+          <span className="flex items-center gap-2"><Flame aria-hidden="true" className="size-3 fill-current text-warning" /> تداوم فعلی</span>
+          <span className="flex items-center gap-2"><X aria-hidden="true" className="size-3 text-destructive" /> قطع تداوم</span>
+          <span className="flex items-center gap-2"><Snowflake aria-hidden="true" className="size-3 text-info" /> نوبت ازدست‌رفته، دارای سهمیهٔ ارفاق</span>
+          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-muted-foreground" /> قابل ثبت</span>
           <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full border border-muted-foreground/50" /> آینده یا بدون برنامه</span>
         </div>
       </div>
       {monthly && <MonthlyCalendarHeader habits={visibleHabits} days={days} today={today} />}
-      <div className="w-full min-w-0 overflow-x-auto rounded-2xl [contain:inline-size] [scrollbar-color:#7950cd_#1b1a30] [scrollbar-width:thin]">
+      <div className="w-full min-w-0 overflow-x-auto rounded-2xl [contain:inline-size] [scrollbar-color:var(--ring)_var(--muted)] [scrollbar-width:thin]">
         {visibleHabits.length === 0 ? (
           <p className="p-5 text-sm text-muted-foreground">{monthly ? "این ماه" : "این هفته"} عادت فعالی وجود ندارد.</p>
         ) : (
@@ -78,7 +78,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                   <th key={date} scope="col" aria-current={date === today ? "date" : undefined}
                     title={monthly ? `${label} ${numberFormat.format(dayNumber)}` : undefined}
                     className="py-1">
-                    <span className={`inline-flex min-w-8 items-center justify-center rounded-lg px-1.5 py-1.5 ${date === today ? "bg-violet-500/15 text-violet-300 ring-1 ring-violet-400/30" : ""}`}>
+                    <span className={`inline-flex min-w-8 items-center justify-center rounded-lg px-1.5 py-1.5 ${date === today ? "bg-accent text-accent-foreground ring-1 ring-ring/50" : ""}`}>
                       {monthly ? numberFormat.format(dayNumber) : label}
                     </span>
                   </th>
@@ -92,7 +92,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                 return <tr key={id}>
                   <th scope="row" className={`${rowSurface} rounded-s-2xl border-s px-3 py-2 text-start font-medium ${monthly ? "sticky start-0 z-20" : ""}`}>
                     <div className="flex items-center gap-2">
-                      <HabitIcon aria-hidden="true" className={`size-4 shrink-0 ${habit.currentStreak >= 2 ? "text-yellow-400" : "text-violet-400"}`} />
+                      <HabitIcon aria-hidden="true" className={`size-4 shrink-0 ${habit.currentStreak >= 2 ? "text-warning" : "text-muted-foreground"}`} />
                       <bdi className="min-w-0 wrap-anywhere">{name}</bdi>
                     </div>
                   </th>
@@ -110,17 +110,17 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                     const locked = frozen || streakBroke;
                     const canToggle = !locked && (completed || (planned && date <= today));
                     const Mark = onStreak ? Flame : Check;
-                    const color = onStreak ? "border-yellow-400/40 bg-[#342a29] text-yellow-400"
-                      : completed ? "border-violet-400/55 bg-[#37256b] text-violet-200 shadow-[0_0_10px_#8b5cf655]"
-                        : "border-violet-400/25 bg-[#282044] text-violet-300 hover:border-violet-400 hover:bg-[#382866]";
-                    const track = <span aria-hidden="true" className={`pointer-events-none absolute top-1/2 h-0.5 -translate-y-1/2 bg-violet-300/15 ${index === 0 ? "start-1/2" : "start-0"} ${index === days.length - 1 ? "end-1/2" : "end-0"}`} />;
+                    const color = onStreak ? "border-warning/40 bg-warning/15 text-warning"
+                      : completed ? "border-success/45 bg-success/15 text-success"
+                        : "border-input bg-muted text-muted-foreground hover:border-ring hover:bg-accent";
+                    const track = <span aria-hidden="true" className={`pointer-events-none absolute top-1/2 h-0.5 -translate-y-1/2 bg-border ${index === 0 ? "start-1/2" : "start-0"} ${index === days.length - 1 ? "end-1/2" : "end-0"}`} />;
                     if (locked) {
                       const Icon = streakBroke ? X : Snowflake;
                       const label = streakBroke ? "قطع تداوم" : "روز ارفاق";
                       return (
                         <td key={date} className={dayCell}>
                           {track}
-                          <span title={label} className={`${marker} ${streakBroke ? "border-red-400/35 bg-[#382336] text-red-400" : "border-sky-400/35 bg-[#1d3048] text-sky-400"}`}>
+                          <span title={label} className={`${marker} ${streakBroke ? "border-destructive/35 bg-destructive/15 text-destructive" : "border-info/35 bg-info/15 text-info"}`}>
                             <span className="sr-only">{label}</span>
                             <Icon aria-hidden="true" className="size-4" />
                           </span>
@@ -141,7 +141,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                         ) : (
                           <>
                             <span className="sr-only">{planned ? "روز آینده" : "بدون برنامه"}</span>
-                            <span aria-hidden="true" className={`${marker} border-violet-200/15 bg-[#202036]`} />
+                            <span aria-hidden="true" className={`${marker} border-border bg-background`} />
                           </>
                         )}
                       </td>

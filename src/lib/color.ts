@@ -1,67 +1,50 @@
-/**
- * DevDash color palette — dark neon-purple developer dashboard theme.
- * Values mirror CSS custom properties in globals.css.
- */
+/** Concrete color values for controls that require hex input. */
 
 export const colors = {
   background: {
-    /** Deepest app canvas — midnight navy */
-    main: "#08081b",
-    /** Sidebar, cards, elevated surfaces */
-    surface: "#12122b",
-    /** Inputs, search fields */
-    input: "#0f111a",
-    /** Slightly recessed muted areas */
-    muted: "#0f0f23",
+    main: "#0c0c0c",
+    surface: "#171717",
+    input: "#383838",
+    muted: "#202020",
   },
 
   text: {
-    /** Headings, primary labels */
-    primary: "#f8fafc",
-    /** Subtitles, secondary labels */
-    secondary: "#94a3b8",
-    /** Timestamps, hints, disabled copy */
-    muted: "#6b7280",
+    primary: "#ededed",
+    secondary: "#a3a3a3",
+    muted: "#898989",
   },
 
   primary: {
-    /** Main brand purple — buttons, active indicators, progress */
-    DEFAULT: "#8b5cf6",
-    /** Deeper violet for emphasis */
-    dark: "#7c3aed",
-    /** Rich indigo-purple — active nav, gradients */
-    deep: "#4c1d95",
-    /** Secondary purple / indigo accent */
-    indigo: "#6366f1",
+    DEFAULT: "#e8e8e8",
+    dark: "#bdbdbd",
+    deep: "#383838",
+    indigo: "#898989",
   },
 
   accent: {
-    green: "#22c55e",
-    orange: "#f59e0b",
-    pink: "#ec4899",
-    blue: "#06b6d4",
+    green: "#7cc6a0",
+    orange: "#d9b469",
+    pink: "#eb8290",
+    blue: "#77bed0",
   },
 
   border: {
-    /** Card and section dividers */
-    DEFAULT: "#1f2937",
-    /** Slightly lighter edge on nested elements */
-    subtle: "#1e293b",
+    DEFAULT: "#2b2b2b",
+    subtle: "#383838",
   },
 
   chart: {
-    purple: "#8b5cf6",
-    green: "#22c55e",
-    cyan: "#06b6d4",
-    orange: "#f59e0b",
-    pink: "#ec4899",
+    purple: "#e8e8e8",
+    green: "#7cc6a0",
+    cyan: "#77bed0",
+    orange: "#d9b469",
+    pink: "#eb8290",
   },
 
   glow: {
-    /** Soft outer glow for primary actions */
-    primary: "rgba(139, 92, 246, 0.45)",
-    green: "rgba(34, 197, 94, 0.35)",
-    pink: "rgba(236, 72, 153, 0.35)",
+    primary: "rgba(232, 232, 232, 0.15)",
+    green: "rgba(124, 198, 160, 0.25)",
+    pink: "rgba(235, 130, 144, 0.25)",
   },
 } as const;
 

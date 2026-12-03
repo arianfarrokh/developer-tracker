@@ -11,12 +11,12 @@ const dateFormat = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", { dateStyle: "f
 type CalendarDay = { day: keyof typeof weekdayLabels; label: string; date: string; dayNumber: number };
 
 function getDayActivity(habit: HabitListItem, date: string) {
-  if (habit.streakBreakDates.includes(date)) return { Icon: X, color: "text-red-400", label: "قطع تداوم" };
-  if (habit.graceDates.includes(date)) return { Icon: Snowflake, color: "text-sky-400", label: "روز ارفاق" };
+  if (habit.streakBreakDates.includes(date)) return { Icon: X, color: "text-destructive", label: "قطع تداوم" };
+  if (habit.graceDates.includes(date)) return { Icon: Snowflake, color: "text-info", label: "روز ارفاق" };
   if (!habit.completedDates.includes(date)) return null;
   if (habit.currentStreak >= 2 && habit.currentStreakDates.includes(date))
-    return { Icon: Flame, color: "text-yellow-400", label: "تداوم فعلی" };
-  return { Icon: Check, color: "text-violet-300", label: "انجام‌شده" };
+    return { Icon: Flame, color: "text-warning", label: "تداوم فعلی" };
+  return { Icon: Check, color: "text-success", label: "انجام‌شده" };
 }
 
 export function MonthlyCalendarHeader({ habits, days, today }: {
@@ -39,12 +39,12 @@ export function MonthlyCalendarHeader({ habits, days, today }: {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
     <div className="space-y-2" dir="rtl">
-      <div aria-hidden="true" className="grid grid-cols-7 gap-1 rounded-xl border border-violet-300/25 bg-violet-400/10 px-2 py-2.5 text-center text-[10px] font-medium text-foreground sm:gap-2 sm:px-3 sm:text-xs">
+      <div aria-hidden="true" className="grid grid-cols-7 gap-1 rounded-xl border border-border bg-muted px-2 py-2.5 text-center text-[10px] font-medium text-foreground sm:gap-2 sm:px-3 sm:text-xs">
         {Object.entries(weekdayLabels).map(([day, label]) => (
           <span key={day} className="truncate">{label}</span>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-1 rounded-2xl border border-violet-300/20 bg-[#17172c] p-2 sm:gap-2 sm:p-3">
+      <div className="grid grid-cols-7 gap-1 rounded-2xl border border-border bg-card p-2 sm:gap-2 sm:p-3">
         {Array.from({ length: firstDay }, (_, index) => <span key={index} aria-hidden="true" />)}
         {days.map((day) => {
           const { date, dayNumber, label } = day;
@@ -62,7 +62,7 @@ export function MonthlyCalendarHeader({ habits, days, today }: {
                 setSelectedDay(day);
                 setOpen(true);
               }}
-              className="flex min-h-13 min-w-0 flex-col gap-1 rounded-lg border border-violet-300/15 bg-violet-300/5 p-1.5 text-start hover:border-violet-400/50 focus-visible:outline-2 focus-visible:outline-primary aria-[current=date]:border-violet-400/60 aria-[current=date]:bg-violet-500/15 sm:min-h-20 sm:p-2"
+              className="flex min-h-13 min-w-0 flex-col gap-1 rounded-lg border border-border bg-muted p-1.5 text-start hover:border-ring focus-visible:outline-2 focus-visible:outline-primary aria-[current=date]:border-ring aria-[current=date]:bg-accent sm:min-h-20 sm:p-2"
             >
               <span className="text-xs font-medium tabular-nums text-muted-foreground">{dayText}</span>
               {activity.slice(0, 2).map(({ id, name, Icon, color, label }) => (

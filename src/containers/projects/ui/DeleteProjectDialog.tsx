@@ -51,7 +51,7 @@ export function DeleteProjectDialog({ id, open, onOpenChange, name }: Props) {
       <DialogContent>
         <DialogTitle className={"text-center"}>حذف پروژه</DialogTitle>
         <DialogDescription className={"text-center"}>
-          آیا می خواهید{" "}پروژه <span className={"font-bold text-red-500"}>{name}</span> را حذف
+          آیا می خواهید{" "}پروژه <span className={"font-bold text-destructive"}>{name}</span> را حذف
           کنید؟
         </DialogDescription>
         <div className="flex justify-center gap-2">
