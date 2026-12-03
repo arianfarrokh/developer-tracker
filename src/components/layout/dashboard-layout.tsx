@@ -1,6 +1,9 @@
 "use client";
 
-import { AppSidebar } from "@/components/layout/app-sidebar";
+import { LayoutDashboardIcon } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AppSidebar, dashboardNavItems } from "@/components/layout/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import {
   SidebarInset,
@@ -13,18 +16,36 @@ type DashboardLayoutProps = {
 };
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
+  const pathname = usePathname();
+  const section = dashboardNavItems.find(({ href }) =>
+    pathname === href || pathname.startsWith(href + "/"),
+  );
+
   return (
-    <SidebarProvider>
+    <SidebarProvider className="bg-card/50">
       <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-sidebar px-4">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="h-4" />
-          <span className="text-sm text-muted-foreground">
-            Developer Dashboard
-          </span>
+      <SidebarInset className="min-w-0 md:m-2.5 md:ms-0 md:rounded-2xl md:border md:peer-data-[state=collapsed]:ms-2.5">
+        <header className="flex h-12 shrink-0 items-center gap-2 border-b bg-sidebar px-4 md:rounded-t-2xl">
+          <SidebarTrigger aria-label="باز و بسته کردن نوار کناری" />
+          <Separator orientation="vertical" className="h-4 data-vertical:self-center" />
+          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-sm text-muted-foreground">
+            {section && section.href !== "/dashboard" ? (
+              <>
+                <Link href="/dashboard" aria-label="داشبورد" className="rounded-sm hover:text-foreground focus-visible:outline">
+                  <LayoutDashboardIcon aria-hidden="true" className="size-4" />
+                </Link>
+                <span aria-hidden="true">/</span>
+                <span className="text-foreground">{section.title}</span>
+              </>
+            ) : (
+              <>
+                <LayoutDashboardIcon aria-hidden="true" className="size-4" />
+                <span>داشبورد</span>
+              </>
+            )}
+          </nav>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4">{children}</main>
+        <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5 lg:p-6">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

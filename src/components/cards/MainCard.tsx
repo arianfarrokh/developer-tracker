@@ -4,22 +4,7 @@ import { TiPin, TiPinOutline } from "react-icons/ti";
 import { CustomProgress } from "../progress/CustomProgress";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
-
-const STATUS_LABELS: Record<string, string> = {
-  ACTIVE: "فعال",
-  PLANNING: "در حال برنامه‌ریزی",
-  PAUSED: "متوقف‌شده",
-  DONE: "تکمیل‌شده",
-  ARCHIVED: "بایگانی",
-};
-
-const STATUS_STYLES: Record<string, string> = {
-  ACTIVE: "border-info/30 bg-info/10 text-info",
-  PLANNING: "border-border bg-muted text-muted-foreground",
-  PAUSED: "border-warning/30 bg-warning/10 text-warning",
-  DONE: "border-success/30 bg-success/10 text-success",
-  ARCHIVED: "border-muted-foreground/30 bg-muted/50 text-muted-foreground",
-};
+import { getProjectStatus } from "@/containers/projects/projectStatus";
 
 type MainCardProps = {
   id: string;
@@ -50,10 +35,7 @@ export default function MainCard({
   isPinned = false,
   name,
 }: MainCardProps) {
-  const statusKey = active ?? "ACTIVE";
-  const statusLabel = STATUS_LABELS[statusKey] ?? statusKey;
-  const statusStyle =
-    STATUS_STYLES[statusKey] ?? "border-primary/30 bg-primary/10 text-primary";
+  const { label: statusLabel, className: statusStyle } = getProjectStatus(active);
 
   return (
     <Card
