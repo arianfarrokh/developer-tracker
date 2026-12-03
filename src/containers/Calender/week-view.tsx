@@ -1,5 +1,6 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -60,7 +61,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
   }
 
   return (
-    <div className="min-w-[40rem] space-y-4" dir="rtl">
+    <div className="min-w-[40rem] space-y-4">
       <div className="grid grid-cols-8 gap-2">
         <div className="p-2"></div>
         {weekDays.map((day, index) => {
@@ -85,7 +86,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
       </div>
 
       <div className="grid grid-cols-8 gap-2">
-        <div className="p-2 text-sm font-medium text-muted-foreground">رویدادهای تمام روز</div>
+        <div className="p-2 text-sm font-medium text-muted-foreground">{t("allDayEvents")}</div>
         {weekDays.map((day, dayIndex) => {
           const allDayEvents = getAllDayEvents(day)
 
@@ -134,9 +135,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
                     variant="ghost"
                     className="w-full h-8 text-xs text-muted-foreground hover:bg-accent"
                     onClick={() => onCreateEvent(day)}
-                  >
-                    افزودن رویداد
-                  </Button>
+                  >{t("addEvent")}</Button>
                 )}
               </div>
             </Card>
@@ -150,8 +149,7 @@ export function WeekView({ selectedDate, events, onCreateEvent, onEditEvent, onD
             <div key={hour} className="contents">
               {/* Time label */}
               <div className="p-2 text-sm font-medium text-muted-foreground text-center border-l">
-                {formatPersianNumber(hour)}:۰۰
-              </div>
+                {formatPersianNumber(hour)}{t("hourSuffix")}</div>
 
               {/* Day columns */}
               {weekDays.map((day, dayIndex) => {

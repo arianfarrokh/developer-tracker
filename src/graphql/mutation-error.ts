@@ -1,3 +1,5 @@
+import { translate as t } from "@/i18n";
+
 export const getMutationErrorMessage = (
     errors:
         | Array<{ message?: string | null } | null | undefined>
@@ -8,5 +10,5 @@ export const getMutationErrorMessage = (
     const parts = errors
         .map((e) => e?.message?.trim())
         .filter((m): m is string => Boolean(m));
-    return parts.length ? parts.join("، ") : null;
+    return parts.length ? parts.join(t("listSeparator")) : null;
 };

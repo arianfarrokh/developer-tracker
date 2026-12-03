@@ -1,5 +1,6 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { useMemo } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -9,6 +10,7 @@ import {
   jsDateToPersian,
   persianToJsDate,
   getPersianMonthDays,
+  formatPersianNumber,
   PERSIAN_MONTHS,
   PERSIAN_WEEKDAYS,
   type PersianDate,
@@ -21,12 +23,6 @@ interface YearViewProps {
   events: CalendarEvent[]
   onDateSelect: (date: Date) => void
   onCreateEvent: (date: Date) => void
-}
-
-const PERSIAN_NUMBERS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
-
-const toPersianNumbers = (str: string): string => {
-  return str.replace(/\d/g, (digit) => PERSIAN_NUMBERS[Number.parseInt(digit)])
 }
 
 interface MonthCalendarProps {
@@ -97,7 +93,7 @@ function MonthCalendar({ year, month, events, selectedDate, onDateSelect, onCrea
             onClick={() => onDateSelect(jsDate)}
             onDoubleClick={() => onCreateEvent(jsDate)}
           >
-            {toPersianNumbers(day.toString())}
+            {formatPersianNumber(day.toString())}
             {dayEvents.length > 0 && (
               <div className="absolute -top-1 -right-1">
                 <div className="w-2 h-2 bg-primary rounded-full" />
@@ -118,13 +114,12 @@ function MonthCalendar({ year, month, events, selectedDate, onDateSelect, onCrea
       <div className="space-y-3">
         {/* Month Header */}
         <div className="text-center">
-          <h3 className="font-semibold text-sm" dir="rtl">
+          <h3 className="font-semibold text-sm">
             {PERSIAN_MONTHS[month - 1]}
           </h3>
           {monthEventCount > 0 && (
             <Badge variant="secondary" className="text-xs mt-1">
-              {toPersianNumbers(monthEventCount.toString())} رویداد
-            </Badge>
+              {formatPersianNumber(monthEventCount.toString())}{" "}{t("event")}</Badge>
           )}
         </div>
 
@@ -172,25 +167,20 @@ export function YearView({ selectedDate, events, onDateSelect, onCreateEvent }: 
       <div className="bg-muted p-4 rounded-lg">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-foreground" dir="rtl">
-              سال {toPersianNumbers(currentYear.toString())}
+            <h2 className="text-2xl font-bold text-foreground">{t("year2")}{" "}{formatPersianNumber(currentYear.toString())}
             </h2>
-            <p className="text-sm text-muted-foreground" dir="rtl">
-              {toPersianNumbers(yearStats.totalEvents.toString())} رویداد در کل سال
-            </p>
+            <p className="text-sm text-muted-foreground">
+              {formatPersianNumber(yearStats.totalEvents.toString())}{" "}{t("eventSThisYear")}</p>
           </div>
 
           {yearStats.busiestMonth && yearStats.eventsByMonth[yearStats.busiestMonth - 1] > 0 && (
-            <div className="text-right">
-              <p className="text-sm text-muted-foreground" dir="rtl">
-                پرترافیک‌ترین ماه:
-              </p>
-              <p className="font-semibold text-primary" dir="rtl">
+            <div className="text-start">
+              <p className="text-sm text-muted-foreground">{t("busiestMonth")}</p>
+              <p className="font-semibold text-primary">
                 {PERSIAN_MONTHS[yearStats.busiestMonth - 1]}
               </p>
-              <p className="text-xs text-muted-foreground" dir="rtl">
-                {toPersianNumbers(yearStats.eventsByMonth[yearStats.busiestMonth - 1].toString())} رویداد
-              </p>
+              <p className="text-xs text-muted-foreground">
+                {formatPersianNumber(yearStats.eventsByMonth[yearStats.busiestMonth - 1].toString())}{" "}{t("event")}</p>
             </div>
           )}
         </div>
@@ -198,39 +188,29 @@ export function YearView({ selectedDate, events, onDateSelect, onCreateEvent }: 
 
       {/* Year Statistics */}
       <Card className="p-4">
-        <h3 className="text-lg font-semibold mb-3" dir="rtl">
-          آمار سالانه
-        </h3>
+        <h3 className="text-lg font-semibold mb-3">{t("yearlyStatistics")}</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-primary">{toPersianNumbers(yearStats.totalEvents.toString())}</div>
-            <div className="text-sm text-muted-foreground" dir="rtl">
-              کل رویدادها
-            </div>
+            <div className="text-2xl font-bold text-primary">{formatPersianNumber(yearStats.totalEvents.toString())}</div>
+            <div className="text-sm text-muted-foreground">{t("totalEvents")}</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-secondary">
-              {toPersianNumbers(yearStats.eventsByMonth.filter((count) => count > 0).length.toString())}
+              {formatPersianNumber(yearStats.eventsByMonth.filter((count) => count > 0).length.toString())}
             </div>
-            <div className="text-sm text-muted-foreground" dir="rtl">
-              ماه‌های فعال
-            </div>
+            <div className="text-sm text-muted-foreground">{t("activeMonths")}</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-accent">
-              {toPersianNumbers(Math.round(yearStats.totalEvents / 12).toString())}
+              {formatPersianNumber(Math.round(yearStats.totalEvents / 12).toString())}
             </div>
-            <div className="text-sm text-muted-foreground" dir="rtl">
-              میانگین ماهانه
-            </div>
+            <div className="text-sm text-muted-foreground">{t("monthlyAverage")}</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-muted-foreground">
-              {toPersianNumbers(Math.max(...yearStats.eventsByMonth).toString())}
+              {formatPersianNumber(Math.max(...yearStats.eventsByMonth).toString())}
             </div>
-            <div className="text-sm text-muted-foreground" dir="rtl">
-              بیشترین در ماه
-            </div>
+            <div className="text-sm text-muted-foreground">{t("peakMonthlyCount")}</div>
           </div>
         </div>
       </Card>
@@ -258,13 +238,11 @@ export function YearView({ selectedDate, events, onDateSelect, onCreateEvent }: 
         <div className="flex items-start gap-3">
           <Calendar className="w-5 h-5 text-muted-foreground mt-0.5" />
           <div className="space-y-1">
-            <p className="text-sm font-medium" dir="rtl">
-              راهنمای استفاده:
-            </p>
-            <ul className="text-xs text-muted-foreground space-y-1" dir="rtl">
-              <li>• روی هر تاریخ کلیک کنید تا به آن روز بروید</li>
-              <li>• دوبار کلیک کنید تا رویداد جدید ایجاد کنید</li>
-              <li>• نقطه‌های کوچک نشان‌دهنده روزهای دارای رویداد هستند</li>
+            <p className="text-sm font-medium">{t("howToUse")}</p>
+            <ul className="text-xs text-muted-foreground space-y-1">
+              <li>{t("selectADateToOpenThatDay")}</li>
+              <li>{t("doubleClickADateToAddAn")}</li>
+              <li>{t("smallDotsMarkDaysWithEvents")}</li>
             </ul>
           </div>
         </div>

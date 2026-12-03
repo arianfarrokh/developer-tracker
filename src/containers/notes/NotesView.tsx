@@ -1,4 +1,5 @@
 "use client";
+import { translate as t } from "@/i18n";
 import { useQuery } from "@apollo/client/react";
 import Link from "next/link";
 import { NotebookPen, Plus } from "lucide-react";
@@ -26,20 +27,18 @@ export default function NoteView() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-primary">
             <NotebookPen className="size-5" aria-hidden="true" />
-            <span className="text-xs font-medium text-muted-foreground">داشبورد</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("dashboard")}</span>
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight">یادداشت‌های من</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("myNotes")}</h1>
           {data && (
-            <p className="text-sm text-muted-foreground">{notes.length} یادداشت</p>
+            <p className="text-sm text-muted-foreground">{notes.length}{" "}{t("noteS")}</p>
           )}
         </div>
         <Link
           href="/notes/new"
           className="flex shrink-0 flex-col items-start gap-1 self-start rounded-sm text-sm font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-primary sm:self-auto"
         >
-          <Plus className="size-4" aria-hidden="true" />
-          یادداشت جدید
-        </Link>
+          <Plus className="size-4" aria-hidden="true" />{t("newNote")}</Link>
       </header>
       <section>
         <div className="flex space-x-4">
@@ -53,7 +52,7 @@ export default function NoteView() {
               }} />}
             />
           ))}
-          {data && sortedNotes.length === 0 && <p>هنوز یادداشتی وجود ندارد.</p>}
+          {data && sortedNotes.length === 0 && <p>{t("noNotesYet")}</p>}
         </div>
       </section>
     </main>

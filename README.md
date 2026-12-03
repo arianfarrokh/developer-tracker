@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Language configuration
+
+The app defaults to Persian (`fa`, right-to-left). Set `NEXT_PUBLIC_APP_LOCALE=en` before building to deploy the English, left-to-right version. Restart the dev server after changing the setting locally.
+
+Use `useTranslation()` in React components and `translate()` in shared helpers. Add matching keys to `src/i18n/messages/fa.ts` and `src/i18n/messages/en.ts`. Interpolated messages use numbered placeholders, such as `{0}` for the first value passed after the key.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { WorkItemStatusSelect } from "@/components/cards/tracker-card/WorkItemStatusSelect";
@@ -112,7 +113,7 @@ export default function WorkItemView({
     enableReinitialize: true,
     onSubmit: async (values, helpers) => {
       if (!workItem) {
-        showError("خطا", ["کار یافت نشد."]);
+        showError(t("error"), [t("taskNotFound")]);
         helpers.setSubmitting(false);
         return;
       }
@@ -144,7 +145,7 @@ export default function WorkItemView({
 
         if (payload?.errors?.length || !updated) {
           throw new Error(
-            payload?.errors?.[0]?.message ?? "به‌روزرسانی ناموفق بود.",
+            payload?.errors?.[0]?.message ?? t("couldNotUpdateTheTask"),
           );
         }
 
@@ -161,11 +162,11 @@ export default function WorkItemView({
         setSavedItem(refreshed);
         setIsEditing(false);
         await refetch();
-        success("موفق", ["کار با موفقیت ذخیره شد."]);
+        success(t("success"), [t("taskSavedSuccessfully")]);
       } catch (err) {
         const message =
-          err instanceof Error ? err.message : "ذخیره کار ناموفق بود.";
-        showError("خطا", [message]);
+          err instanceof Error ? err.message : t("couldNotSaveTheTask");
+        showError(t("error"), [message]);
       } finally {
         helpers.setSubmitting(false);
       }
@@ -188,21 +189,15 @@ export default function WorkItemView({
 
   if (loading && !workItem) {
     return (
-      <div className="w-full px-4 py-8 text-sm text-muted-foreground sm:px-6 lg:px-10">
-        در حال بارگذاری...
-      </div>
+      <div className="w-full px-4 py-8 text-sm text-muted-foreground sm:px-6 lg:px-10">{t("loading2")}</div>
     );
   }
 
   if (queryError) {
     return (
       <div className="w-full space-y-4 px-4 py-8 sm:px-6 lg:px-10">
-        <p className="text-sm text-destructive">
-          بارگذاری کار با خطا مواجه شد.
-        </p>
-        <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">
-          بازگشت به اهداف
-        </Link>
+        <p className="text-sm text-destructive">{t("couldNotLoadTheTask")}</p>
+        <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">{t("backToGoals")}</Link>
       </div>
     );
   }
@@ -210,10 +205,8 @@ export default function WorkItemView({
   if (!workItem) {
     return (
       <div className="w-full space-y-4 px-4 py-8 sm:px-6 lg:px-10">
-        <p className="text-sm text-muted-foreground">کار یافت نشد.</p>
-        <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">
-          بازگشت به اهداف
-        </Link>
+        <p className="text-sm text-muted-foreground">{t("taskNotFound")}</p>
+        <Link href={backHref} className="text-sm text-muted-foreground hover:text-foreground">{t("backToGoals")}</Link>
       </div>
     );
   }
@@ -229,14 +222,10 @@ export default function WorkItemView({
           href={backHref}
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowRight className="size-4" aria-hidden />
-          بازگشت به اهداف
-        </Link>
+          <ArrowRight className="size-4" aria-hidden />{t("backToGoals")}</Link>
         {!isEditing ? (
           <Button type="button" variant="outline" size="sm" onClick={startEditing}>
-            <Pencil className="size-4" aria-hidden />
-            ویرایش
-          </Button>
+            <Pencil className="size-4" aria-hidden />{t("edit")}</Button>
         ) : (
           <div className="flex flex-wrap gap-2">
             <Button
@@ -245,30 +234,27 @@ export default function WorkItemView({
               size="sm"
               onClick={cancelEditing}
               disabled={formik.isSubmitting}
-            >
-              انصراف
-            </Button>
+            >{t("cancel2")}</Button>
             <Button type="submit" size="sm" disabled={formik.isSubmitting}>
-              {formik.isSubmitting ? "در حال ذخیره..." : "ذخیره"}
+              {formik.isSubmitting ? t("saving") : t("save")}
             </Button>
           </div>
         )}
       </div>
 
       <header className="space-y-3">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          هدف: {savedItem.goalTitle.trim() || "—"}
+        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("goal2")}{" "}{savedItem.goalTitle.trim() || "—"}
         </p>
         {isEditing ? (
           <div className="space-y-4">
             <CustomInputWithLabel
               id="work-item-task"
               name="task"
-              label="عنوان کار"
+              label={t("taskTitle")}
               value={formik.values.task}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              placeholder="عنوان کار"
+              placeholder={t("taskTitle")}
               error={
                 formik.touched.task && formik.errors.task
                   ? formik.errors.task
@@ -276,7 +262,7 @@ export default function WorkItemView({
               }
             />
             <div className="flex flex-wrap items-center gap-2">
-              <Label className="text-xs text-muted-foreground">وضعیت</Label>
+              <Label className="text-xs text-muted-foreground">{t("status")}</Label>
               <WorkItemStatusSelect
                 instanceId="work-item-detail"
                 value={formik.values.workItemStatus}
@@ -306,7 +292,7 @@ export default function WorkItemView({
       <Card className="border-border/80 bg-card/90 shadow-sm">
         {!isEditing ? (
           <CardHeader className="border-b border-border/60 pb-4">
-            <CardTitle className="text-base font-medium">توضیحات</CardTitle>
+            <CardTitle className="text-base font-medium">{t("description")}</CardTitle>
           </CardHeader>
         ) : null}
         <CardContent className={isEditing ? "pt-6" : "pt-4"}>
@@ -314,13 +300,13 @@ export default function WorkItemView({
             <CustomInputWithLabel
               id="work-item-description"
               name="description"
-              label="توضیحات"
+              label={t("description")}
               multiline
               rows={5}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              placeholder="توضیحات (اختیاری)"
+              placeholder={t("descriptionOptional2")}
               error={
                 formik.touched.description && formik.errors.description
                   ? formik.errors.description
@@ -332,7 +318,7 @@ export default function WorkItemView({
               {savedItem.description}
             </p>
           ) : (
-            <p className="text-sm text-muted-foreground">توضیحی ثبت نشده است.</p>
+            <p className="text-sm text-muted-foreground">{t("noDescriptionAdded")}</p>
           )}
         </CardContent>
       </Card>
@@ -342,17 +328,17 @@ export default function WorkItemView({
           <>
             <DetailRow
               icon={<ListTodo className="size-4" />}
-              label="وضعیت"
+              label={t("status")}
               value={formatTrackerStatus(statusKey)}
             />
             <DetailRow
               icon={<Calendar className="size-4" />}
-              label="سررسید"
+              label={t("dueDate")}
               value={formatDisplayDate(savedItem.dueDate)}
             />
             <DetailRow
               icon={<CheckCircle2 className="size-4" />}
-              label="تاریخ تکمیل"
+              label={t("completionDate")}
               value={formatDisplayDate(savedItem.completedAt)}
             />
           </>
@@ -361,7 +347,7 @@ export default function WorkItemView({
             <CustomInputWithLabel
               id="work-item-due-date"
               name="dueDate"
-              label="سررسید"
+              label={t("dueDate")}
               type="date"
               value={toDateInputValue(formik.values.dueDate)}
               onChange={(event) => {
@@ -377,9 +363,7 @@ export default function WorkItemView({
                   : undefined
               }
             />
-            <p className="text-xs text-muted-foreground">
-              تاریخ تکمیل: {formatDisplayDate(savedItem.completedAt)} (فقط نمایش)
-            </p>
+            <p className="text-xs text-muted-foreground">{t("completionDate2")}{" "}{formatDisplayDate(savedItem.completedAt)}{" "}{t("readOnly")}</p>
           </div>
         )}
       </div>

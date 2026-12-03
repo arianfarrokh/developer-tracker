@@ -1,5 +1,6 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -50,7 +51,7 @@ export default function CalendarView() {
   }
 
   const handleDeleteEvent = (eventId: string) => {
-    if (confirm("آیا از حذف این رویداد اطمینان دارید؟")) {
+    if (confirm(t("deleteThisEvent"))) {
       deleteEvent(eventId)
     }
   }
@@ -100,8 +101,8 @@ export default function CalendarView() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">تقویم شمسی</h1>
-              <p className="text-sm text-muted-foreground" dir="rtl">
+              <h1 className="text-2xl font-bold text-foreground">{t("solarHijriCalendar")}</h1>
+              <p className="text-sm text-muted-foreground">
                 {formatPersianDate(currentPersianDate, true)}
               </p>
             </div>
@@ -109,9 +110,7 @@ export default function CalendarView() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
               onClick={() => handleCreateEvent()}
             >
-              <Plus className="w-4 h-4 ml-2" />
-              رویداد جدید
-            </Button>
+              <Plus className="w-4 h-4 ml-2" />{t("newEvent")}</Button>
           </div>
         </div>
       </header>
@@ -122,45 +121,33 @@ export default function CalendarView() {
           <div className="lg:col-span-1 space-y-4">
             {/* View Mode Selector */}
             <Card className="p-4 bg-card border-border">
-              <h2 className="text-lg font-semibold mb-4 text-card-foreground" dir="rtl">
-                نمایش
-              </h2>
+              <h2 className="text-lg font-semibold mb-4 text-card-foreground">{t("view")}</h2>
               <div className="space-y-2">
                 <Button
                   variant={viewMode === "day" ? "default" : "ghost"}
                   className="w-full justify-start"
                   onClick={() => setViewMode("day")}
-                  dir="rtl"
                 >
-                  <CalendarDays className="w-4 h-4 ml-2" />
-                  روزانه
-                </Button>
+                  <CalendarDays className="w-4 h-4 ml-2" />{t("daily")}</Button>
                 <Button
                   variant={viewMode === "week" ? "default" : "ghost"}
                   className="w-full justify-start"
                   onClick={() => setViewMode("week")}
-                  dir="rtl"
                 >
-                  <Calendar className="w-4 h-4 ml-2" />
-                  هفتگی
-                </Button>
+                  <Calendar className="w-4 h-4 ml-2" />{t("weekly")}</Button>
                 <Button
                   variant={viewMode === "year" ? "default" : "ghost"}
                   className="w-full justify-start"
                   onClick={() => setViewMode("year")}
-                  dir="rtl"
                 >
-                  <CalendarRange className="w-4 h-4 ml-2" />
-                  سالانه
-                </Button>
+                  <CalendarRange className="w-4 h-4 ml-2" />{t("yearly")}</Button>
               </div>
             </Card>
 
             <MiniCalendar selectedDate={currentDate} onDateSelect={setCurrentDate} />
 
             <Card className="p-4 bg-card border-border">
-              <h3 className="text-lg font-semibold mb-4 text-card-foreground" dir="rtl">
-                رویدادهای روز انتخاب‌شده ({todayEvents.length})
+              <h3 className="text-lg font-semibold mb-4 text-card-foreground">{t("eventsForSelectedDayPrefix")}{todayEvents.length})
               </h3>
               <EventList
                 events={todayEvents}

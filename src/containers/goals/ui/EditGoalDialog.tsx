@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -38,9 +39,9 @@ type Props = {
 };
 
 const validationSchema = Yup.object({
-  title: Yup.string().required("عنوان هدف الزامی است"),
+  title: Yup.string().required(t("goalTitleIsRequired2")),
   description: Yup.string(),
-  priority: Yup.number().required("انتخاب اولویت الزامی است").oneOf([1, 2, 3]),
+  priority: Yup.number().required(t("selectAPriority")).oneOf([1, 2, 3]),
 });
 
 export default function EditGoalDialog({
@@ -104,7 +105,7 @@ export default function EditGoalDialog({
 
         show({
           variant: "success",
-          title: "هدف با موفقیت ویرایش شد",
+          title: t("goalUpdatedSuccessfully"),
           duration: 3000,
         });
 
@@ -112,7 +113,7 @@ export default function EditGoalDialog({
       } catch {
         show({
           variant: "error",
-          title: "ویرایش هدف ناموفق بود",
+          title: t("couldNotUpdateTheGoal"),
           duration: 3000,
         });
       }
@@ -121,21 +122,19 @@ export default function EditGoalDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-125" dir="rtl">
+      <DialogContent className="sm:max-w-125">
         <form onSubmit={formik.handleSubmit}>
           <DialogHeader>
-            <DialogTitle>ویرایش هدف</DialogTitle>
-            <DialogDescription>
-              اطلاعات هدف خود را به‌روزرسانی کنید.
-            </DialogDescription>
+            <DialogTitle>{t("editGoal")}</DialogTitle>
+            <DialogDescription>{t("updateYourGoalDetails")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-5 py-5">
             <CustomInputWithLabel
               id="title"
               name="title"
-              label="عنوان هدف"
-              placeholder="مثلاً یادگیری Next.js"
+              label={t("goalTitle")}
+              placeholder={t("forExampleLearnNextJs")}
               value={formik.values.title}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -145,8 +144,8 @@ export default function EditGoalDialog({
             <CustomInputWithLabel
               id="description"
               name="description"
-              label="توضیحات"
-              placeholder="توضیح کوتاهی درباره هدف..."
+              label={t("description")}
+              placeholder={t("aBriefDescriptionOfTheGoal")}
               multiline
               rows={4}
               value={formik.values.description}
@@ -160,7 +159,7 @@ export default function EditGoalDialog({
             />
 
             <div className="space-y-2">
-              <Label>اولویت</Label>
+              <Label>{t("priority")}</Label>
 
               <Select
                 value={formik.values.priority}
@@ -170,13 +169,13 @@ export default function EditGoalDialog({
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="انتخاب اولویت" />
+                  <SelectValue placeholder={t("selectPriority")} />
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value="1">کم</SelectItem>
-                  <SelectItem value="2">متوسط</SelectItem>
-                  <SelectItem value="3">زیاد</SelectItem>
+                  <SelectItem value="1">{t("low")}</SelectItem>
+                  <SelectItem value="2">{t("medium")}</SelectItem>
+                  <SelectItem value="3">{t("high")}</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -194,12 +193,10 @@ export default function EditGoalDialog({
               variant="outline"
               disabled={loading}
               onClick={() => onOpenChange(false)}
-            >
-              انصراف
-            </Button>
+            >{t("cancel2")}</Button>
 
             <Button type="submit" disabled={loading}>
-              {loading ? "در حال ذخیره..." : "ذخیره تغییرات"}
+              {loading ? t("saving") : t("saveChanges")}
             </Button>
           </DialogFooter>
         </form>

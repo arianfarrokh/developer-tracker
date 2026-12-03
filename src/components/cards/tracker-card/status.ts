@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_STATUS_STYLE =
@@ -34,12 +35,12 @@ export const TRACKER_STATUS_DOT: Record<string, string> = {
 };
 
 const TRACKER_STATUS_LABELS: Record<string, string> = {
-  TODO: "انجام نشده",
-  IN_PROGRESS: "در حال انجام",
-  ACHIEVED: "تحقق یافته",
-  COMPLETED: "انجام شده",
-  CANCELLED: "لغو شده",
-  CANCELED: "لغو شده",
+  TODO: t("toDo"),
+  IN_PROGRESS: t("inProgress"),
+  ACHIEVED: t("achieved"),
+  COMPLETED: t("done"),
+  CANCELLED: t("canceled"),
+  CANCELED: t("canceled"),
 };
 
 export function formatTrackerStatus(status: string | undefined): string {

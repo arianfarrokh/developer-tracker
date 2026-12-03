@@ -1,14 +1,17 @@
 "use client";
 
+import { translate as t } from "@/i18n";
+import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   CalendarIcon,
   CodeXmlIcon,
   FolderKanbanIcon,
   LayoutDashboardIcon,
   PanelRightCloseIcon,
+  PanelRightOpenIcon,
   PlusIcon,
   RepeatIcon,
   SearchIcon,
@@ -29,21 +32,24 @@ import {
 } from "@/components/ui/sidebar";
 
 export const dashboardNavItems = [
-  { title: "داشبورد", href: "/dashboard", icon: LayoutDashboardIcon, color: "text-muted-foreground" },
-  { title: "پروژه‌ها", href: "/projects", icon: FolderKanbanIcon, color: "text-success" },
-  { title: "تقویم", href: "/calendar", icon: CalendarIcon, color: "text-warning" },
-  { title: "اهداف", href: "/goals", icon: TargetIcon, color: "text-destructive" },
-  { title: "عادت‌ها", href: "/habits", icon: RepeatIcon, color: "text-violet-400" },
-  { title: "یادداشت‌ها", href: "/notes", icon: StickyNoteIcon, color: "text-info" },
+  { title: t("dashboard"), href: "/dashboard", icon: LayoutDashboardIcon, color: "var(--muted-foreground)" },
+  { title: t("projects"), href: "/projects", icon: FolderKanbanIcon, color: "var(--success)" },
+  { title: t("calendar"), href: "/calendar", icon: CalendarIcon, color: "var(--warning)" },
+  { title: t("goals"), href: "/goals", icon: TargetIcon, color: "var(--destructive)" },
+  { title: t("habits"), href: "/habits", icon: RepeatIcon, color: "var(--color-violet-400)" },
+  { title: t("notes"), href: "/notes", icon: StickyNoteIcon, color: "var(--info)" },
 ] as const;
 
 export function AppSidebar() {
+  const { t, direction } = useTranslation();
   const pathname = usePathname();
   const { isMobile, open, openMobile, setOpenMobile, toggleSidebar } = useSidebar();
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const isVisible = isMobile ? openMobile : open;
-  const searchTerm = query.trim().toLowerCase();
+  const isCollapsed = !isMobile && !open;
+  const toggleLabel = isCollapsed ? t("openSidebar") : t("closeSidebar");
+  const searchTerm = isCollapsed ? "" : query.trim().toLowerCase();
   const visibleItems = dashboardNavItems.filter(
     ({ title, href }) => title.includes(searchTerm) || href.slice(1).includes(searchTerm),
   );
@@ -82,18 +88,19 @@ export function AppSidebar() {
 
   return (
     <Sidebar
-      side="right"
-      dir="rtl"
+      side={direction === "rtl" ? "right" : "left"}
+      dir={direction}
       variant="floating"
+      collapsible="icon"
       className="p-2.5 [&>[data-slot=sidebar-inner]]:rounded-2xl"
     >
-      <div inert={!isVisible} className="flex h-full min-h-0 flex-col">
-        <SidebarHeader className="gap-2.5 px-3 pt-3 pb-1.5">
-          <div className="flex items-center justify-between gap-2">
+      <div className="flex h-full min-h-0 flex-col">
+        <SidebarHeader className="gap-2.5 px-3 pt-3 pb-1.5 group-data-[collapsible=icon]:px-0">
+          <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
             <Link
               href="/dashboard"
               onNavigate={handleNavigation}
-              className="flex min-w-0 items-center gap-2 rounded-lg text-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+              className="flex min-w-0 items-center gap-2 rounded-lg text-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden"
             >
               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <CodeXmlIcon className="size-4" aria-hidden="true" />
@@ -105,20 +112,21 @@ export function AppSidebar() {
               size="icon-sm"
               variant="ghost"
               onClick={toggleSidebar}
-              aria-label="بستن نوار کناری"
-              title="بستن نوار کناری"
+              aria-label={toggleLabel}
+              aria-expanded={isVisible}
+              title={toggleLabel}
               className="rounded-full border-sidebar-border bg-secondary text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
-              <PanelRightCloseIcon aria-hidden="true" />
+              {isCollapsed ? <PanelRightOpenIcon className="ltr:rotate-180" aria-hidden="true" /> : <PanelRightCloseIcon className="ltr:rotate-180" aria-hidden="true" />}
             </Button>
           </div>
-          <div className="relative">
+          <div className="relative group-data-[collapsible=icon]:hidden">
             <SearchIcon aria-hidden="true" className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               ref={searchRef}
               type="search"
-              aria-label="جست‌وجوی بخش‌ها"
-              placeholder="جست‌وجو"
+              aria-label={t("searchSections")}
+              placeholder={t("search")}
               aria-keyshortcuts="/"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -131,47 +139,50 @@ export function AppSidebar() {
             )}
           </div>
         </SidebarHeader>
-        <SidebarContent className="px-3 py-1">
-          <nav aria-label="ناوبری اصلی">
+        <SidebarContent className="px-3 py-1 group-data-[collapsible=icon]:overflow-auto group-data-[collapsible=icon]:px-0">
+          <nav aria-label={t("mainNavigation")}>
             <SidebarMenu className="gap-1">
-              {visibleItems.map(({ title, href, icon: Icon, color }) => (
-                <SidebarMenuItem key={href}>
-                  <SidebarMenuButton
-                    isActive={pathname === href || pathname.startsWith(href + "/")}
-                    render={
-                      <Link
-                        href={href}
-                        aria-current={pathname === href ? "page" : undefined}
-                        onNavigate={handleNavigation}
-                      />
-                    }
-                    className="h-9 gap-2.5 rounded-lg px-2.5 data-active:ring-1 data-active:ring-inset data-active:ring-sidebar-border"
-                  >
-                    <Icon className={color} aria-hidden="true" />
-                    <span>{title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {visibleItems.map(({ title, href, icon: Icon, color }) => {
+                const isCurrentPage = pathname === href;
+                const isActive = isCurrentPage || pathname.startsWith(href + "/");
+                return (
+                  <SidebarMenuItem key={href} className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
+                    <SidebarMenuButton
+                      isActive={isActive}
+                      tooltip={{ children: title, side: "inline-end" }}
+                      render={
+                        <Link
+                          href={href}
+                          aria-label={title}
+                          aria-current={isCurrentPage ? "page" : isActive ? "location" : undefined}
+                          onNavigate={handleNavigation}
+                        />
+                      }
+                      style={{ "--nav-icon-color": color } as CSSProperties}
+                      className="h-9 gap-2.5 rounded-lg border-s-2 border-transparent px-2.5 data-active:border-s-[color:var(--nav-icon-color)] data-active:bg-sidebar-primary/15"
+                    >
+                      <Icon className="text-[color:var(--nav-icon-color)]" aria-hidden="true" />
+                      <span className="group-data-[collapsible=icon]:hidden">{title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
             {visibleItems.length === 0 && (
-              <p role="status" className="px-2.5 py-2 text-sm text-muted-foreground">بخشی پیدا نشد.</p>
+              <p role="status" className="px-2.5 py-2 text-sm text-muted-foreground">{t("noSectionsFound")}</p>
             )}
           </nav>
         </SidebarContent>
-        <SidebarFooter className="px-3 pb-3">
+        <SidebarFooter className="px-3 pb-3 group-data-[collapsible=icon]:hidden">
           <div className="space-y-2.5 rounded-xl border border-sidebar-border bg-background p-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <StickyNoteIcon className="size-4 text-info" aria-hidden="true" />
-              ثبت سریع
-            </p>
+              <StickyNoteIcon className="size-4 text-info" aria-hidden="true" />{t("quickCapture")}</p>
             <Link
               href="/notes/new"
               onNavigate={handleNavigation}
               className={buttonVariants({ size: "sm", className: "w-full" })}
             >
-              <PlusIcon aria-hidden="true" />
-              یادداشت جدید
-            </Link>
+              <PlusIcon aria-hidden="true" />{t("newNote")}</Link>
           </div>
         </SidebarFooter>
       </div>

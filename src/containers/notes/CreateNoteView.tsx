@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useMutation } from "@apollo/client/react";
 import type { SelectionBookmark } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState, type JSONContent } from "@tiptap/react";
@@ -19,7 +20,7 @@ import { DeleteNoteDialog } from "./ui/DeleteNoteDialog";
 import { NoteColorPicker } from "./ui/NoteColorPicker";
 
 const styleSelectClass = "rounded-md border border-border bg-muted px-2 py-1 text-sm text-foreground";
-const saveErrorMessage = "ذخیرهٔ یادداشت انجام نشد. دوباره تلاش کنید.";
+const saveErrorMessage = t("couldNotSaveTheNoteTryAgain");
 
 function readNoteContent(content?: string): JSONContent | undefined {
   if (!content?.trim()) return undefined;
@@ -61,7 +62,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
       attributes: {
         role: "textbox",
         "aria-multiline": "true",
-        "aria-label": "متن یادداشت",
+        "aria-label": t("noteBody"),
         class: "min-h-80 space-y-4 rounded-lg px-2 py-4 text-sm leading-7 outline-none focus-visible:ring-1 focus-visible:ring-ring/50 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ms-6 [&_h1]:text-2xl [&_h2]:text-lg [&_h2]:font-bold [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-ring [&_blockquote]:ps-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-background [&_pre]:p-4 [&_pre]:text-left [&_pre]:[direction:ltr] [&_code]:text-primary",
       },
     },
@@ -80,12 +81,12 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
     }),
   });
   const tools = [
-    { label: "پررنگ", icon: Bold, active: active?.bold, run: () => editor?.chain().focus().toggleBold().run() },
-    { label: "مورب", icon: Italic, active: active?.italic, run: () => editor?.chain().focus().toggleItalic().run() },
-    { label: "فهرست", icon: List, active: active?.bulletList, run: () => editor?.chain().focus().toggleBulletList().run() },
-    { label: "فهرست شماره‌دار", icon: ListOrdered, active: active?.orderedList, run: () => editor?.chain().focus().toggleOrderedList().run() },
-    { label: "نقل‌قول", icon: Quote, active: active?.blockquote, run: () => editor?.chain().focus().toggleBlockquote().run() },
-    { label: "بلوک کد", icon: CodeXml, active: active?.codeBlock, run: () => editor?.chain().focus().toggleCodeBlock().run() },
+    { label: t("bold"), icon: Bold, active: active?.bold, run: () => editor?.chain().focus().toggleBold().run() },
+    { label: t("italic"), icon: Italic, active: active?.italic, run: () => editor?.chain().focus().toggleItalic().run() },
+    { label: t("bulletList"), icon: List, active: active?.bulletList, run: () => editor?.chain().focus().toggleBulletList().run() },
+    { label: t("numberedList"), icon: ListOrdered, active: active?.orderedList, run: () => editor?.chain().focus().toggleOrderedList().run() },
+    { label: t("blockquote"), icon: Quote, active: active?.blockquote, run: () => editor?.chain().focus().toggleBlockquote().run() },
+    { label: t("codeBlock"), icon: CodeXml, active: active?.codeBlock, run: () => editor?.chain().focus().toggleCodeBlock().run() },
   ];
 
   function rememberColorSelection() {
@@ -119,7 +120,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
     if (!trimmedTitle) {
       setTitleError(true);
       titleInput.current?.focus();
-      showError("لطفاً عنوان یادداشت را وارد کنید.");
+      showError(t("enterANoteTitle"));
       return;
     }
 
@@ -139,7 +140,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
         setSaving(false);
         return;
       }
-      success(note ? "یادداشت به‌روزرسانی شد." : "یادداشت ذخیره شد.");
+      success(note ? t("noteUpdated") : t("noteSaved"));
       router.replace("/notes");
     } catch {
       showError(saveErrorMessage);
@@ -148,33 +149,29 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
   }
 
   return (
-    <div dir="rtl" className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-2 sm:px-6 lg:px-8">
+    <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-2 sm:px-6 lg:px-8">
       <form onSubmit={handleSubmit} noValidate aria-labelledby="new-note-heading" className="flex min-w-0 flex-1 flex-col rounded-xl border border-border bg-card p-3 text-foreground shadow-xl shadow-black/15 sm:p-5">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <h1 id="new-note-heading" className="text-xl font-semibold">
-            {note ? "ویرایش یادداشت" : "یادداشت جدید"}
+            {note ? t("editNote") : t("newNote")}
           </h1>
           <div className="flex items-center gap-3">
             {note && <DeleteNoteDialog note={note} disabled={saving} onDeleted={() => router.replace("/notes")} />}
             <Link href="/notes" className="rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent focus-visible:outline">
-              <X className="me-1 inline-block size-4" aria-hidden="true" />
-              انصراف
-            </Link>
+              <X className="me-1 inline-block size-4" aria-hidden="true" />{t("cancel2")}</Link>
             <Button type="submit" className="px-4" disabled={!editor || saving}>
               <Check aria-hidden="true" />
-              {saving ? "در حال ذخیره…" : note ? "ذخیره تغییرات" : "ذخیره یادداشت"}
+              {saving ? t("saving2") : note ? t("saveChanges") : t("saveNote")}
             </Button>
           </div>
         </header>
         <div className="mb-5 space-y-2">
-          <label htmlFor="note-title" className="flex items-center gap-2 text-sm font-medium">
-            عنوان یادداشت
-            <span className="text-xs font-normal text-muted-foreground">الزامی</span>
+          <label htmlFor="note-title" className="flex items-center gap-2 text-sm font-medium">{t("noteTitle")}<span className="text-xs font-normal text-muted-foreground">{t("required")}</span>
           </label>
           <Input
             ref={titleInput}
             id="note-title"
-            placeholder="مثلاً تنظیمات API پروژه"
+            placeholder={t("forExampleProjectApiSettings")}
             className="h-11 border-border dark:bg-muted px-3 text-foreground placeholder:text-muted-foreground"
             value={title}
             onChange={(event) => {
@@ -186,9 +183,9 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
             aria-invalid={titleError}
           />
         </div>
-        <div role="group" aria-label="قالب‌بندی متن" className="flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-border bg-muted p-1.5">
+        <div role="group" aria-label={t("textFormatting")} className="flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-border bg-muted p-1.5">
           <select
-            aria-label="نوع متن"
+            aria-label={t("textStyle")}
             disabled={!editor}
             className="border-e border-border bg-muted px-2 py-1 text-sm text-foreground"
             value={active?.heading ? "heading" : "paragraph"}
@@ -198,11 +195,11 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
               else chain?.setParagraph().run();
             }}
           >
-            <option value="paragraph">متن عادی</option>
-            <option value="heading">سرفصل</option>
+            <option value="paragraph">{t("normalText")}</option>
+            <option value="heading">{t("heading")}</option>
           </select>
           <select
-            aria-label="اندازه متن"
+            aria-label={t("textSize")}
             className={styleSelectClass}
             disabled={!editor}
             value={active?.textStyle?.fontSize ?? ""}
@@ -213,13 +210,13 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
               else chain?.unsetFontSize().run();
             }}
           >
-            <option value="">اندازه پیش‌فرض</option>
+            <option value="">{t("defaultSize")}</option>
             {[12, 14, 16, 18, 20, 24, 32].map((size) => (
               <option key={size} value={`${size}px`}>{size} px</option>
             ))}
           </select>
           <NoteColorPicker
-            label="رنگ متن"
+            label={t("textColor")}
             color={active?.textStyle?.color}
             defaultColor={colors.text.primary}
             disabled={!editor}
@@ -227,10 +224,10 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
             onChange={(color) => changeColor("text", color)}
           />
           <NoteColorPicker
-            label="رنگ پس‌زمینه"
+            label={t("backgroundColor")}
             color={active?.textStyle?.backgroundColor}
             defaultColor={colors.background.input}
-            resetLabel="بدون پس‌زمینه"
+            resetLabel={t("noBackground")}
             disabled={!editor}
             onOpen={rememberColorSelection}
             onChange={(color) => changeColor("background", color)}

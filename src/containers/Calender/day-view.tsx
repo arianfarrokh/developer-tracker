@@ -1,11 +1,12 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { useState, useMemo } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { CalendarEvent } from "./event-types"
-import { jsDateToPersian, formatPersianDate } from "./solar-hijri"
+import { jsDateToPersian, formatPersianDate, formatPersianNumber } from "./solar-hijri"
 import { Clock, Plus, Edit, Trash2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -28,16 +29,10 @@ const generateTimeSlots = (): TimeSlot[] => {
   for (let hour = 0; hour < 24; hour++) {
     const time = `${hour.toString().padStart(2, "0")}:00`
     const displayTime =
-      hour === 0 ? "۱۲:۰۰ ص" : hour < 12 ? `${hour}:۰۰ ص` : hour === 12 ? "۱۲:۰۰ ظ" : `${hour - 12}:۰۰ ظ`
+      hour === 0 ? t("midnightHour") : hour < 12 ? t("morningHour", hour) : hour === 12 ? t("noonHour") : t("afternoonHour", hour - 12)
     slots.push({ hour, time, displayTime })
   }
   return slots
-}
-
-const PERSIAN_NUMBERS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
-
-const toPersianNumbers = (str: string): string => {
-  return str.replace(/\d/g, (digit) => PERSIAN_NUMBERS[Number.parseInt(digit)])
 }
 
 export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDeleteEvent }: DayViewProps) {
@@ -79,31 +74,28 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
   }
 
   const formatEventTime = (event: CalendarEvent) => {
-    if (event.isAllDay) return "تمام روز"
+    if (event.isAllDay) return t("allDay")
 
     const start = event.startTime || "00:00"
     const end = event.endTime || "23:59"
-    return `${toPersianNumbers(start)} - ${toPersianNumbers(end)}`
+    return `${formatPersianNumber(start)} - ${formatPersianNumber(end)}`
   }
 
   return (
     <div className="space-y-4">
       {/* Date Header */}
       <div className="bg-muted p-4 rounded-lg">
-        <h2 className="text-xl font-semibold text-foreground" dir="rtl">
+        <h2 className="text-xl font-semibold text-foreground">
           {formatPersianDate(persianDate, true)}
         </h2>
-        <p className="text-sm text-muted-foreground" dir="rtl">
-          {dayEvents.length} رویداد برای این روز
-        </p>
+        <p className="text-sm text-muted-foreground">
+          {dayEvents.length}{" "}{t("eventSForThisDay")}</p>
       </div>
 
       {/* All-day Events */}
       {eventsByHour[-1] && (
         <Card className="p-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3" dir="rtl">
-            رویدادهای تمام روز
-          </h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">{t("allDayEvents")}</h3>
           <div className="space-y-2">
             {eventsByHour[-1].map((event) => (
               <div
@@ -116,18 +108,16 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
                     style={{ backgroundColor: event.color || "#059669" }}
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-foreground truncate" dir="rtl">
+                    <h4 className="font-medium text-foreground truncate">
                       {event.title}
                     </h4>
                     {event.description && (
-                      <p className="text-sm text-muted-foreground truncate" dir="rtl">
+                      <p className="text-sm text-muted-foreground truncate">
                         {event.description}
                       </p>
                     )}
                   </div>
-                  <Badge variant="secondary" className="text-xs">
-                    تمام روز
-                  </Badge>
+                  <Badge variant="secondary" className="text-xs">{t("allDay")}</Badge>
                 </div>
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <Button variant="ghost" size="sm" onClick={() => onEditEvent(event)} className="h-8 w-8 p-0">
@@ -166,7 +156,7 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
                   {/* Time Label */}
                   <div className="w-20 flex-shrink-0 p-3 border-l border-border bg-muted/30">
                     <div className="text-sm font-medium text-muted-foreground text-center">
-                      {toPersianNumbers(slot.displayTime)}
+                      {formatPersianNumber(slot.displayTime)}
                     </div>
                   </div>
 
@@ -184,7 +174,7 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
                             }}
                           >
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-medium text-sm text-foreground truncate" dir="rtl">
+                              <h4 className="font-medium text-sm text-foreground truncate">
                                 {event.title}
                               </h4>
                               <div className="flex items-center gap-2 mt-1">
@@ -192,7 +182,7 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
                                 <span className="text-xs text-muted-foreground">{formatEventTime(event)}</span>
                               </div>
                               {event.description && (
-                                <p className="text-xs text-muted-foreground mt-1 truncate" dir="rtl">
+                                <p className="text-xs text-muted-foreground mt-1 truncate">
                                   {event.description}
                                 </p>
                               )}
@@ -226,9 +216,7 @@ export function DayView({ selectedDate, events, onCreateEvent, onEditEvent, onDe
                         <div className="flex items-center justify-center h-full opacity-0 group-hover:opacity-100 transition-opacity">
                           <div className="flex items-center gap-2 text-muted-foreground">
                             <Plus className="w-4 h-4" />
-                            <span className="text-sm" dir="rtl">
-                              رویداد جدید
-                            </span>
+                            <span className="text-sm">{t("newEvent")}</span>
                           </div>
                         </div>
                       </button>

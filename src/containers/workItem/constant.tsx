@@ -1,3 +1,4 @@
+import { intlLocale } from "@/i18n";
 export function fromDateInputValue(value: string): string | null {
     const trimmed = value.trim();
     if (!trimmed) return null;
@@ -9,7 +10,7 @@ export function fromDateInputValue(value: string): string | null {
     if (!value) return "—";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "—";
-    return new Intl.DateTimeFormat("fa-IR", {
+    return new Intl.DateTimeFormat(intlLocale, {
       year: "numeric",
       month: "long",
       day: "numeric",

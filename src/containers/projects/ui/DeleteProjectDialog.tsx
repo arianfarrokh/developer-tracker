@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,7 +39,7 @@ export function DeleteProjectDialog({ id, open, onOpenChange, name }: Props) {
     onOpenChange(false);
 
     show({
-        title: `پروژه ${name} با موفقیت حذف شد`,
+        title: t("projectDeleted", name),
         variant:'success',
         duration: 3000,
     });
@@ -49,21 +50,14 @@ export function DeleteProjectDialog({ id, open, onOpenChange, name }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <DialogTitle className={"text-center"}>حذف پروژه</DialogTitle>
-        <DialogDescription className={"text-center"}>
-          آیا می خواهید{" "}پروژه <span className={"font-bold text-destructive"}>{name}</span> را حذف
-          کنید؟
-        </DialogDescription>
+        <DialogTitle className={"text-center"}>{t("deleteProject")}</DialogTitle>
+        <DialogDescription className={"text-center"}>{t("deleteProjectQuestionPrefix")}{" "}{t("project")}{" "}<span className={"font-bold text-destructive"}>{name}</span>{" "}{t("deleteProjectQuestionSuffix")}</DialogDescription>
         <div className="flex justify-center gap-2">
           <Button
             onClick={() => handleDeleteProject(id ?? "", name)}
             variant={"destructive"}
-          >
-            حذف
-          </Button>
-          <Button onClick={() => onOpenChange(false)} variant={"outline"}>
-            انصراف
-          </Button>
+          >{t("delete")}</Button>
+          <Button onClick={() => onOpenChange(false)} variant={"outline"}>{t("cancel2")}</Button>
         </div>
       </DialogContent>
     </Dialog>

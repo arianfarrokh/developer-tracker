@@ -1,4 +1,5 @@
 
+import { translate as t } from "@/i18n";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Pencil, Zap } from "lucide-react";
@@ -15,24 +16,24 @@ export type NoteCardProps = {
 };
 
 export function NoteCard({
-  title = "تنظیمات API پروژه",
-  description = "تنظیمات API پروژه را در این بخش مدیریت کنید و مستندات آن را به‌روز نگه دارید.",
+  title = t("projectApiSettings"),
+  description = t("manageProjectApiSettingsAndKeepThe"),
   tag = "API",
-  timestamp = "۲۵ دقیقه پیش",
+  timestamp = t("twentyFiveMinutesAgo"),
   icon = <Zap size={28} fill="currentColor" />,
   href,
   actions,
 }: NoteCardProps) {
   return (
-    <article className={styles.card} dir="rtl">
+    <article className={styles.card}>
       {(href || actions) && (
         <div className={styles.actions}>
           {href && (
             <Link
               href={href}
               className="inline-flex size-8 items-center justify-center rounded-lg text-foreground hover:bg-accent focus-visible:outline-2"
-              title="ویرایش یادداشت"
-              aria-label={`ویرایش یادداشت ${title}`}
+              title={t("editNote")}
+              aria-label={t("editNamedNote", title)}
             >
               <Pencil className="size-4" aria-hidden="true" />
             </Link>

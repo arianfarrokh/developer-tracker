@@ -1,21 +1,22 @@
+import { translate as t } from "@/i18n";
 import * as Yup from "yup";
 
 
 export const projectSchema = Yup.object({
   name: Yup.string()
     .trim()
-    .required("نام پروژه الزامی است"),
+    .required(t("projectNameIsRequired")),
 
   description: Yup.string()
     .trim()
-    .required("توضیحات پروژه الزامی است"),
+    .required(t("projectDescriptionIsRequired")),
 
-  color: Yup.string().required("رنگ پروژه را انتخاب کنید"),
+  color: Yup.string().required(t("chooseAProjectColor")),
 
   tecknologies: Yup.array()
     .of(Yup.string().trim().min(1))
-    .min(1, "حداقل یک تکنولوژی وارد کنید")
-    .required("حداقل یک تکنولوژی وارد کنید"),
+    .min(1, t("enterAtLeastOneTechnology"))
+    .required(t("enterAtLeastOneTechnology")),
 
   progress: Yup.number()
     .transform((value, originalValue) =>
@@ -23,9 +24,9 @@ export const projectSchema = Yup.object({
         ? undefined
         : Number(originalValue),
     )
-    .min(0, "حداقل پیشرفت صفر است")
-    .max(100, "حداکثر پیشرفت ۱۰۰ است")
-    .required("درصد پیشرفت الزامی است"),
+    .min(0, t("progressMustBeAtLeast0"))
+    .max(100, t("progressMustBeAtMost100"))
+    .required(t("progressIsRequired")),
 
   progressMode: Yup.string()
     .oneOf(["AUTOMATIC", "MANUAL"])

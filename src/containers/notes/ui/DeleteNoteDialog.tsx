@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useMutation } from "@apollo/client/react";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -38,14 +39,14 @@ export function DeleteNoteDialog({
     try {
       const { data } = await deleteNote({ variables: { input: { id: note.id } } });
       if (data?.response.result?.isSuccess) {
-        success("یادداشت حذف شد.");
+        success(t("noteDeleted"));
         setOpen(false);
         onDeleted(note.id);
         return;
       }
-      showError("حذف یادداشت انجام نشد.", data?.response.errors?.map(({ message }) => message));
+      showError(t("couldNotDeleteTheNote"), data?.response.errors?.map(({ message }) => message));
     } catch {
-      showError("حذف یادداشت انجام نشد.");
+      showError(t("couldNotDeleteTheNote"));
     }
     setDeleting(false);
   }
@@ -56,21 +57,19 @@ export function DeleteNoteDialog({
     }}>
       <AlertDialogTrigger render={
         <Button type="button" variant="ghost" size="icon" disabled={disabled}
-          className="text-destructive" title="حذف یادداشت" aria-label={`حذف یادداشت ${note.title}`} />
+          className="text-destructive" title={t("deleteNote")} aria-label={t("deleteNamedNote", note.title)} />
       }>
         <Trash2 aria-hidden="true" />
       </AlertDialogTrigger>
-      <AlertDialogContent dir="rtl">
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>حذف یادداشت</AlertDialogTitle>
-          <AlertDialogDescription>
-            یادداشت «<bdi>{note.title}</bdi>» برای همیشه حذف می‌شود.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{t("deleteNote")}</AlertDialogTitle>
+          <AlertDialogDescription>{t("deleteNotePrefix")}<bdi>{note.title}</bdi>{t("deleteNoteSuffix")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel type="button" disabled={deleting}>انصراف</AlertDialogCancel>
+          <AlertDialogCancel type="button" disabled={deleting}>{t("cancel2")}</AlertDialogCancel>
           <Button type="button" variant="destructive" disabled={deleting} onClick={handleDelete}>
-            {deleting ? "در حال حذف…" : "حذف یادداشت"}
+            {deleting ? t("deleting2") : t("deleteNote")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

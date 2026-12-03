@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import { Badge } from "../ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { TiPin, TiPinOutline } from "react-icons/ti";
@@ -60,7 +61,7 @@ export default function MainCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="truncate text-lg font-semibold leading-tight tracking-tight md:text-xl">
-              {title ?? "بدون عنوان"}
+              {title ?? t("untitled")}
             </CardTitle>
             <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
               {description ?? "—"}
@@ -72,9 +73,9 @@ export default function MainCard({
             variant="ghost"
             size="icon"
             onClick={() => onTogglePin?.(id)}
-            aria-label={isPinned ? "برداشتن سنجاق پروژه" : "سنجاق کردن پروژه"}
+            aria-label={isPinned ? t("unpinProject") : t("pinProject")}
             aria-pressed={isPinned}
-            title={isPinned ? "برداشتن سنجاق" : "سنجاق کردن"}
+            title={isPinned ? t("unpin") : t("pin")}
             className={cn(
               "size-9 shrink-0",
               isPinned && "bg-primary/15 hover:bg-primary/20",
@@ -84,7 +85,7 @@ export default function MainCard({
               <TiPin
                 className="size-4 shrink-0 text-primary transition-colors"
                 aria-hidden={false}
-                title="سنجاق شده"
+                title={t("pinned")}
               />
             ) : (
               <TiPinOutline
@@ -106,8 +107,7 @@ export default function MainCard({
           </span>
 
           <span className="text-xs tabular-nums text-muted-foreground">
-            {Math.min(100, Math.max(0, progress))}٪
-          </span>
+            {Math.min(100, Math.max(0, progress))}{t("percentSign")}</span>
         </div>
 
         <CustomProgress value={progress} />
@@ -129,9 +129,7 @@ export default function MainCard({
               </Badge>
             ))
           ) : (
-            <span className="text-xs text-muted-foreground">
-              تکنولوژی ثبت نشده
-            </span>
+            <span className="text-xs text-muted-foreground">{t("noTechnologiesAdded")}</span>
           )}
         </div>
         <div className="flex items-center justify-end w-full">
@@ -140,10 +138,8 @@ export default function MainCard({
               variant="default"
               className="border-primary/40 hover:bg-primary/10 hover:text-primary"
               onClick={() => handleEditProject(id)}
-            >
-              به‌روزرسانی
-            </Button>
-            <Button onClick={() => handleDeleteProject(id , name)} variant="destructive">حذف</Button>
+            >{t("update")}</Button>
+            <Button onClick={() => handleDeleteProject(id , name)} variant="destructive">{t("delete")}</Button>
           </div>
         </div>
       </CardContent>

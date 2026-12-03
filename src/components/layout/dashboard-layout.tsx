@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { LayoutDashboardIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,6 +17,7 @@ type DashboardLayoutProps = {
 };
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const section = dashboardNavItems.find(({ href }) =>
     pathname === href || pathname.startsWith(href + "/"),
@@ -24,14 +26,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <SidebarProvider className="bg-card/50">
       <AppSidebar />
-      <SidebarInset className="min-w-0 md:m-2.5 md:ms-0 md:rounded-2xl md:border md:peer-data-[state=collapsed]:ms-2.5">
+      <SidebarInset className="min-w-0 md:m-2.5 md:ms-0 md:rounded-2xl md:border">
         <header className="flex h-12 shrink-0 items-center gap-2 border-b bg-sidebar px-4 md:rounded-t-2xl">
-          <SidebarTrigger aria-label="باز و بسته کردن نوار کناری" />
+          <SidebarTrigger aria-label={t("toggleSidebar")} />
           <Separator orientation="vertical" className="h-4 data-vertical:self-center" />
-          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-sm text-muted-foreground">
+          <nav aria-label={t("currentPage")} className="flex items-center gap-2 text-sm text-muted-foreground">
             {section && section.href !== "/dashboard" ? (
               <>
-                <Link href="/dashboard" aria-label="داشبورد" className="rounded-sm hover:text-foreground focus-visible:outline">
+                <Link href="/dashboard" aria-label={t("dashboard")} className="rounded-sm hover:text-foreground focus-visible:outline">
                   <LayoutDashboardIcon aria-hidden="true" className="size-4" />
                 </Link>
                 <span aria-hidden="true">/</span>
@@ -40,7 +42,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             ) : (
               <>
                 <LayoutDashboardIcon aria-hidden="true" className="size-4" />
-                <span>داشبورد</span>
+                <span>{t("dashboard")}</span>
               </>
             )}
           </nav>

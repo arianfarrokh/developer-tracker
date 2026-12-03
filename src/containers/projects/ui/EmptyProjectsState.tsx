@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import { FolderKanban, PlusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dispatch, SetStateAction } from "react";
@@ -16,22 +17,15 @@ export function EmptyProjectsState({setIsCreateModalOpen}: Props) {
         <FolderKanban className="size-7 text-muted-foreground" />
       </div>
       <div className="max-w-md space-y-2">
-        <p className="text-lg font-medium text-foreground">
-          هنوز پروژه‌ای نداری
-        </p>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          با ایجاد پروژه، کارت‌های پیشرفت، تکنولوژی‌ها و وضعیت کارها اینجا نمایش
-          داده می‌شوند.
-        </p>
+        <p className="text-lg font-medium text-foreground">{t("noProjectsYet2")}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{t("addAProjectToSeeItsProgress")}</p>
       </div>
       <Button
         onClick={() => setIsCreateModalOpen(true)}
         variant="secondary"
         className="gap-2"
       >
-        <PlusIcon className="size-4" />
-        ایجاد اولین پروژه
-      </Button>
+        <PlusIcon className="size-4" />{t("createYourFirstProject")}</Button>
     </div>
   );
 }

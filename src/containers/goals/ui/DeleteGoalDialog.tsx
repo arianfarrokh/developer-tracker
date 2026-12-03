@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import {
   Dialog,
   DialogContent,
@@ -52,26 +53,22 @@ export function DeleteGoalDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>حذف هدف</DialogTitle>
-          <DialogDescription>
-            آیا از حذف این هدف اطمینان دارید؟
-          </DialogDescription>
+          <DialogTitle>{t("deleteGoal")}</DialogTitle>
+          <DialogDescription>{t("deleteThisGoal")}</DialogDescription>
         </DialogHeader>
 
         <DialogFooter>
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-          >
-            لغو
-          </Button>
+          >{t("cancel")}</Button>
 
           <Button
             variant="destructive"
             disabled={deleteGoalLoading || !goalId}
             onClick={handleDeleteGoal}
           >
-            {deleteGoalLoading ? "در حال حذف..." : "حذف"}
+            {deleteGoalLoading ? t("deleting") : t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useRef, useState } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export function NoteColorPicker({
   label,
   color,
   defaultColor,
-  resetLabel = "بازنشانی",
+  resetLabel = t("reset"),
   disabled,
   onOpen,
   onChange,
@@ -71,7 +72,6 @@ export function NoteColorPicker({
         {label}
       </PopoverTrigger>
       <PopoverContent
-        dir="rtl"
         sideOffset={8}
         className="max-h-(--available-height) max-w-(--available-width) overflow-y-auto p-3"
         finalFocus={() => (returnToEditor.current ? false : undefined)}
@@ -86,7 +86,7 @@ export function NoteColorPicker({
         </div>
         <HexColorInput
           dir="ltr"
-          aria-label="کد HEX"
+          aria-label={t("hexCode")}
           color={draftColor}
           onChange={setDraftColor}
           prefixed
@@ -99,9 +99,7 @@ export function NoteColorPicker({
           }}
         />
         <div className="flex items-center justify-between gap-2">
-          <Button type="button" size="sm" onClick={() => applyColor(draftColor)}>
-            انجام شد
-          </Button>
+          <Button type="button" size="sm" onClick={() => applyColor(draftColor)}>{t("done2")}</Button>
           <Button type="button" variant="ghost" size="sm" onClick={() => applyColor(null)}>
             {resetLabel}
           </Button>

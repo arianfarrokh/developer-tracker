@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useQuery } from "@apollo/client/react";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -17,12 +18,12 @@ export default function EditNoteView({ id }: { id: string }) {
   const loadFailed = !loading && (Boolean(error) || !note);
 
   useEffect(() => {
-    if (loadFailed) showError("یادداشت برای ویرایش در دسترس نیست.");
+    if (loadFailed) showError(t("thisNoteIsUnavailableForEditing"));
   }, [loadFailed, showError]);
 
-  if (loading) return <p role="status">در حال بارگیری یادداشت…</p>;
+  if (loading) return <p role="status">{t("loadingNote")}</p>;
   if (loadFailed || !note) {
-    return <Link href="/notes" className="text-primary underline">بازگشت به یادداشت‌ها</Link>;
+    return <Link href="/notes" className="text-primary underline">{t("backToNotes")}</Link>;
   }
   return <CreateNoteView key={note.id} note={note} />;
 }

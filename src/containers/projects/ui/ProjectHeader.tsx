@@ -1,3 +1,4 @@
+import { translate as t } from "@/i18n";
 import { Button } from "@base-ui/react";
 import { FolderKanban, PlusIcon } from "lucide-react";
 import React, { Dispatch, SetStateAction } from "react";
@@ -13,15 +14,13 @@ export default function ProjectHeader({setIsCreateModalOpen, projects}: Props) {
       <div className="space-y-1">
         <div className="flex items-center gap-2 text-primary">
           <FolderKanban className="size-5" aria-hidden />
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            داشبورد
-          </span>
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{t("dashboard")}</span>
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">پروژه‌های من</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("myProjects")}</h1>
         <p className="text-sm text-muted-foreground">
           {projects.length > 0
-            ? `${projects.length} پروژه — پیشرفت و وضعیت هر کارت را یکجا ببین.`
-            : "اولین پروژه‌ات را بساز و کارها را منظم نگه دار."}
+            ? t("projectSummary", projects.length)
+            : t("createYourFirstProjectToOrganizeYour")}
         </p>
       </div>
 
@@ -29,9 +28,7 @@ export default function ProjectHeader({setIsCreateModalOpen, projects}: Props) {
         onClick={() => setIsCreateModalOpen(true)}
         className="shrink-0 gap-2 shadow-sm"
       >
-        <PlusIcon className="size-4" />
-        پروژه جدید
-      </Button>
+        <PlusIcon className="size-4" />{t("newProject")}</Button>
     </header>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { CustomInputWithLabel } from "@/components/input/CustomInputWithLable";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,12 +32,12 @@ const initialValues: CreateGoalInput = {
 };
 
 const createGoalSchema = Yup.object({
-  title: Yup.string().trim().required("عنوان هدف الزامی است."),
-  description: Yup.string().trim().required("توضیحات هدف الزامی است."),
+  title: Yup.string().trim().required(t("goalTitleIsRequired")),
+  description: Yup.string().trim().required(t("goalDescriptionIsRequired")),
   priority: Yup.number()
-    .min(1, "اولویت باید حداقل ۱ باشد.")
-    .max(10, "اولویت باید حداکثر ۱۰ باشد.")
-    .required("اولویت الزامی است."),
+    .min(1, t("priorityMustBeAtLeast1"))
+    .max(10, t("priorityMustBeAtMost10"))
+    .required(t("priorityIsRequired")),
 });
 
 export function AddGoalDialog({
@@ -69,9 +70,9 @@ export function AddGoalDialog({
         await onCreated();
         helpers.resetForm();
         onOpenChange(false);
-        success("موفق", ["هدف با موفقیت ایجاد شد."]);
+        success(t("success"), [t("goalCreatedSuccessfully")]);
       } catch {
-        showError("خطا", ["ایجاد هدف ناموفق بود. دوباره تلاش کنید."]);
+        showError(t("error"), [t("couldNotCreateTheGoalTryAgain")]);
       } finally {
         helpers.setSubmitting(false);
       }
@@ -88,13 +89,9 @@ export function AddGoalDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="flex max-h-[min(90vh,620px)] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
-        <DialogHeader className="space-y-2 border-b border-border/60 bg-muted/20 px-5 py-5 text-right sm:px-6">
-          <DialogTitle className="text-xl font-semibold tracking-tight">
-            افزودن هدف جدید
-          </DialogTitle>
-          <DialogDescription className="leading-relaxed">
-            عنوان، توضیحات و میزان اولویت هدف را وارد کنید.
-          </DialogDescription>
+        <DialogHeader className="space-y-2 border-b border-border/60 bg-muted/20 px-5 py-5 text-start sm:px-6">
+          <DialogTitle className="text-xl font-semibold tracking-tight">{t("addANewGoal")}</DialogTitle>
+          <DialogDescription className="leading-relaxed">{t("enterTheGoalTitleDescriptionAndPriority")}</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={formik.handleSubmit} noValidate>
@@ -102,22 +99,22 @@ export function AddGoalDialog({
             <CustomInputWithLabel
               id="goal-title"
               name="title"
-              label="عنوان هدف"
+              label={t("goalTitle")}
               value={formik.values.title}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              placeholder="مثلاً یادگیری .NET"
+              placeholder={t("forExampleLearnNet")}
               error={formik.touched.title ? formik.errors.title : undefined}
             />
 
             <CustomInputWithLabel
               id="goal-description"
               name="description"
-              label="توضیحات"
+              label={t("description")}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              placeholder="توضیح کوتاهی درباره هدف..."
+              placeholder={t("aBriefDescriptionOfTheGoal")}
               multiline
               rows={4}
               error={
@@ -128,7 +125,7 @@ export function AddGoalDialog({
             />
 
             <div className="space-y-2">
-              <Label htmlFor="goal-priority">اولویت</Label>
+              <Label htmlFor="goal-priority">{t("priority")}</Label>
               <Input
                 id="goal-priority"
                 name="priority"
@@ -147,9 +144,7 @@ export function AddGoalDialog({
                   {formik.errors.priority}
                 </p>
               ) : (
-                <p className="text-xs text-muted-foreground">
-                  عددی بین ۱ تا ۱۰
-                </p>
+                <p className="text-xs text-muted-foreground">{t("aNumberFrom1To10")}</p>
               )}
             </div>
           </div>
@@ -161,16 +156,14 @@ export function AddGoalDialog({
               onClick={() => handleOpenChange(false)}
               disabled={loading}
               className="sm:min-w-24"
-            >
-              انصراف
-            </Button>
+            >{t("cancel2")}</Button>
             <Button
               type="submit"
               disabled={loading || formik.isSubmitting}
               className="gap-2 sm:min-w-36"
             >
               <Plus className="size-4" />
-              {loading ? "در حال ایجاد..." : "ایجاد هدف"}
+              {loading ? t("creating") : t("createGoal")}
             </Button>
           </div>
         </form>

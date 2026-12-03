@@ -1,5 +1,6 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -21,12 +22,12 @@ interface EventModalProps {
 }
 
 const EVENT_CATEGORIES = [
-  { value: "work", label: "کاری", color: "#059669" },
-  { value: "personal", label: "شخصی", color: "#10b981" },
-  { value: "holiday", label: "تعطیلات", color: "#dc2626" },
-  { value: "reminder", label: "یادآوری", color: "#f59e0b" },
-  { value: "health", label: "سلامت", color: "#0891b2" },
-  { value: "other", label: "سایر", color: "#7c3aed" },
+  { value: "work", label: t("work"), color: "#059669" },
+  { value: "personal", label: t("personal"), color: "#10b981" },
+  { value: "holiday", label: t("holiday"), color: "#dc2626" },
+  { value: "reminder", label: t("reminder"), color: "#f59e0b" },
+  { value: "health", label: t("health"), color: "#0891b2" },
+  { value: "other", label: t("other"), color: "#7c3aed" },
 ] as const
 
 export function EventModal({ onClose, onSave, selectedDate, editingEvent, selectedTimeSlot }: EventModalProps) {
@@ -89,52 +90,50 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) handleClose() }}>
-      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-[500px]" dir="rtl">
+      <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Calendar className="w-5 h-5" />
-            {editingEvent ? "ویرایش رویداد" : "رویداد جدید"}
+            {editingEvent ? t("editEvent") : t("newEvent")}
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           {/* Date Display */}
           <div className="bg-muted p-3 rounded-lg">
-            <p className="text-sm text-muted-foreground">تاریخ انتخابی:</p>
+            <p className="text-sm text-muted-foreground">{t("selectedDate")}</p>
             <p className="font-medium">{formatPersianDate(persianDate, true)}</p>
             {selectedTimeSlot && !editingEvent && (
-              <p className="text-sm text-muted-foreground mt-1">زمان انتخابی: {selectedTimeSlot}</p>
+              <p className="text-sm text-muted-foreground mt-1">{t("selectedTime")}{" "}{selectedTimeSlot}</p>
             )}
           </div>
 
           {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="title">عنوان رویداد *</Label>
+            <Label htmlFor="title">{t("eventTitle")}</Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="عنوان رویداد را وارد کنید"
-              dir="rtl"
+              placeholder={t("enterTheEventTitle")}
             />
           </div>
 
           {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description">توضیحات</Label>
+            <Label htmlFor="description">{t("description")}</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="توضیحات اضافی (اختیاری)"
+              placeholder={t("additionalDescriptionOptional")}
               rows={3}
-              dir="rtl"
             />
           </div>
 
           {/* All Day Toggle */}
           <div className="flex items-center justify-between">
-            <Label htmlFor="all-day">تمام روز</Label>
+            <Label htmlFor="all-day">{t("allDay")}</Label>
             <Switch id="all-day" checked={isAllDay} onCheckedChange={setIsAllDay} />
           </div>
 
@@ -142,7 +141,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           {!isAllDay && (
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="start-time">زمان شروع</Label>
+                <Label htmlFor="start-time">{t("startTime")}</Label>
                 <div className="relative">
                   <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
@@ -155,7 +154,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="end-time">زمان پایان</Label>
+                <Label htmlFor="end-time">{t("endTime")}</Label>
                 <div className="relative">
                   <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
@@ -172,9 +171,9 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
 
           {/* Category */}
           <div className="space-y-2">
-            <Label>دسته‌بندی</Label>
+            <Label>{t("category")}</Label>
             <Select items={EVENT_CATEGORIES} value={category} onValueChange={(value) => setCategory(value ?? "personal")}>
-              <SelectTrigger dir="rtl">
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -192,11 +191,9 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
         </div>
 
         <DialogFooter className="gap-2">
-          <Button variant="outline" onClick={handleClose}>
-            لغو
-          </Button>
+          <Button variant="outline" onClick={handleClose}>{t("cancel")}</Button>
           <Button onClick={handleSave} disabled={!canSave} className="bg-primary hover:bg-primary/90">
-            {editingEvent ? "ذخیره تغییرات" : "ایجاد رویداد"}
+            {editingEvent ? t("saveChanges") : t("createEvent")}
           </Button>
         </DialogFooter>
       </DialogContent>

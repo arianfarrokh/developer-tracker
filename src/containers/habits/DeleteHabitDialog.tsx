@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import { useApolloClient, useMutation } from "@apollo/client/react";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -21,37 +22,35 @@ export function DeleteHabitDialog({ habit }: { habit: HabitListItem }) {
     try {
       const { data } = await deleteHabit({ variables: { input: { habitId: habit.id } } });
       if (!data?.deleteHabit.result?.isSuccess) {
-        showError("حذف عادت انجام نشد.", habitErrorDetails(data?.deleteHabit.errors));
+        showError(t("couldNotDeleteTheHabit"), habitErrorDetails(data?.deleteHabit.errors));
         return;
       }
       setOpen(false);
       const cacheId = client.cache.identify({ __typename: "HabitDto", id: habit.id });
       if (cacheId) client.cache.evict({ id: cacheId });
-      success("عادت حذف شد.");
+      success(t("habitDeleted"));
       void client.refetchQueries({ include: [allHabitsQuery] }).catch(() => {
         // The list shows its own retry state if refreshing fails.
       });
     } catch {
-      showError("حذف عادت انجام نشد.");
+      showError(t("couldNotDeleteTheHabit"));
     }
   }
 
   return (
     <AlertDialog open={open} onOpenChange={(nextOpen) => { if (!loading) setOpen(nextOpen); }}>
-      <AlertDialogTrigger render={<Button variant="ghost" size="icon-sm" className="text-destructive" title="حذف عادت" aria-label={`حذف ${habit.name}`} />}>
+      <AlertDialogTrigger render={<Button variant="ghost" size="icon-sm" className="text-destructive" title={t("deleteHabit")} aria-label={t("deleteNamedItem", habit.name)} />}>
         <Trash2 aria-hidden="true" />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>حذف عادت</AlertDialogTitle>
-          <AlertDialogDescription>
-            عادت «<bdi>{habit.name}</bdi>» و همهٔ سوابق آن برای همیشه حذف می‌شوند.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{t("deleteHabit")}</AlertDialogTitle>
+          <AlertDialogDescription>{t("deleteHabitPrefix")}<bdi>{habit.name}</bdi>{t("deleteHabitSuffix")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={loading}>انصراف</AlertDialogCancel>
+          <AlertDialogCancel disabled={loading}>{t("cancel2")}</AlertDialogCancel>
           <Button variant="destructive" disabled={loading} onClick={() => void removeHabit()}>
-            {loading ? "در حال حذف…" : "حذف عادت"}
+            {loading ? t("deleting2") : t("deleteHabit")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -105,15 +105,15 @@ export function MiniCalendar({ selectedDate, onDateSelect, className }: MiniCale
         {/* Month/Year Header */}
         <div className="flex items-center justify-between">
           <Button variant="ghost" size="sm" onClick={() => navigateMonth("prev")}>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 ltr:rotate-180" />
           </Button>
 
-          <div className="text-sm font-medium" dir="rtl">
+          <div className="text-sm font-medium">
             {PERSIAN_MONTHS[viewDate.month - 1]} {viewDate.year}
           </div>
 
           <Button variant="ghost" size="sm" onClick={() => navigateMonth("next")}>
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4 ltr:rotate-180" />
           </Button>
         </div>
 

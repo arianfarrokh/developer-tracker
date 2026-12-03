@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import {
   TrackerCard,
   TrackerCardSkeleton,
@@ -78,7 +79,7 @@ export function GoalPageView() {
         deletedWorkItemIds.some((id) => !isUsableWorkItemId(id));
 
       if (hasInvalidStatus || hasInvalidId) {
-        showError("خطا", ["اطلاعات آیتم‌های کاری معتبر نیست."]);
+        showError(t("error"), [t("invalidWorkItemDetails")]);
         return false;
       }
 
@@ -211,15 +212,15 @@ export function GoalPageView() {
             }),
           );
         show({
-          title: "موفق",
-          description: ["تمام تغییرات آیتم‌های کاری ذخیره شد."],
+          title: t("success"),
+          description: [t("allWorkItemChangesWereSaved")],
           duration: 2000,
           variant: "success",
         });
         return savedItems;
       } catch {
-        showError("خطا", [
-          "ذخیره تغییرات آیتم‌های کاری ناموفق بود. دوباره تلاش کنید.",
+        showError(t("error"), [
+          t("couldNotSaveWorkItemChangesTry"),
         ]);
         return false;
       }
@@ -279,7 +280,7 @@ export function GoalPageView() {
     setSelectedGoalId(null);
     void Promise.all([refetchGoals(), refetchWorkItems()]);
     show({
-      title: "هدف با موفقست حذف گردید",
+      title: t("goalDeletedSuccessfully"),
       duration: 2000,
       variant: "success",
     });
@@ -316,27 +317,27 @@ export function GoalPageView() {
                 onDelete: (id) => setSelectedGoalId(id),
               }}
               labels={{
-                workItemsTitle: "آیتم‌های کاری",
-                noWorkItems: "آیتمی ثبت نشده",
-                addWorkItem: "افزودن آیتم",
-                placeholder: "عنوان آیتم کاری...",
-                workItemDescriptionPlaceholder: "توضیحات (اختیاری)...",
-                creatingWorkItem: "در حال ایجاد آیتم",
-                saveWorkItem: "ذخیره تغییرات",
-                updatingWorkItem: "در حال ویرایش آیتم",
-                deleteWorkItem: "حذف آیتم",
-                deletingWorkItem: "در حال حذف آیتم",
-                deleteWorkItemTitle: "حذف آیتم کاری",
+                workItemsTitle: t("workItems"),
+                noWorkItems: t("noWorkItemsYet"),
+                addWorkItem: t("addWorkItem"),
+                placeholder: t("workItemTitle"),
+                workItemDescriptionPlaceholder: t("descriptionOptional"),
+                creatingWorkItem: t("creatingWorkItem"),
+                saveWorkItem: t("saveChanges"),
+                updatingWorkItem: t("editingWorkItem"),
+                deleteWorkItem: t("deleteWorkItem"),
+                deletingWorkItem: t("deletingWorkItem"),
+                deleteWorkItemTitle: t("deleteWorkItem2"),
                 deleteWorkItemDescription:
-                  "آیا از حذف این آیتم کاری اطمینان دارید؟",
-                cancel: "انصراف",
-                done: "انجام شد",
-                savingChanges: "در حال ذخیره...",
-                discardChanges: "لغو تغییرات",
-                unsavedChanges: "تغییرات ذخیره‌نشده",
-                duplicate: "کپی",
-                edit: "ویرایش",
-                delete: "حذف",
+                  t("deleteThisWorkItem"),
+                cancel: t("cancel2"),
+                done: t("done2"),
+                savingChanges: t("saving"),
+                discardChanges: t("discardChanges"),
+                unsavedChanges: t("unsavedChanges"),
+                duplicate: t("copy"),
+                edit: t("edit"),
+                delete: t("delete"),
               }}
             />
           ))}

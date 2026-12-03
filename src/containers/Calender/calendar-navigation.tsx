@@ -1,5 +1,6 @@
 "use client"
 
+import { translate as t } from "@/i18n";
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { formatPersianDate, jsDateToPersian, PERSIAN_MONTHS } from "./solar-hijri"
@@ -41,9 +42,9 @@ export function CalendarNavigation({ currentDate, viewMode, onDateChange }: Cale
       case "day":
         return formatPersianDate(pDate, true)
       case "week":
-        return `هفته ${PERSIAN_MONTHS[pDate.month - 1]} ${pDate.year}`
+        return t("week", PERSIAN_MONTHS[pDate.month - 1], pDate.year)
       case "year":
-        return `سال ${pDate.year}`
+        return t("year", pDate.year)
       default:
         return formatPersianDate(pDate)
     }
@@ -52,27 +53,21 @@ export function CalendarNavigation({ currentDate, viewMode, onDateChange }: Cale
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-4">
-        <h2 className="text-xl font-semibold text-card-foreground" dir="rtl">
-          {viewMode === "day" && "نمای روزانه"}
-          {viewMode === "week" && "نمای هفتگی"}
-          {viewMode === "year" && "نمای سالانه"}
+        <h2 className="text-xl font-semibold text-card-foreground">
+          {viewMode === "day" && t("dailyView")}
+          {viewMode === "week" && t("weeklyView")}
+          {viewMode === "year" && t("yearlyView")}
         </h2>
-        <div className="text-lg font-medium text-muted-foreground" dir="rtl">
+        <div className="text-lg font-medium text-muted-foreground">
           {getNavigationTitle()}
         </div>
       </div>
 
       <div className="flex items-center gap-2">
         <Button variant="outline" size="sm" onClick={() => navigateDate("prev")}>
-          <ChevronRight className="w-4 h-4" />
-          قبلی
-        </Button>
-        <Button variant="outline" size="sm" onClick={goToToday}>
-          امروز
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => navigateDate("next")}>
-          بعدی
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronRight className="w-4 h-4 ltr:rotate-180" />{t("previous")}</Button>
+        <Button variant="outline" size="sm" onClick={goToToday}>{t("today")}</Button>
+        <Button variant="outline" size="sm" onClick={() => navigateDate("next")}>{t("next")}<ChevronLeft className="w-4 h-4 ltr:rotate-180" />
         </Button>
       </div>
     </div>

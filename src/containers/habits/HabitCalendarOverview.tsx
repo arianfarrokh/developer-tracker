@@ -1,11 +1,12 @@
+import { intlLocale, translate as t } from "@/i18n";
 import { CalendarDays, Check, Flame, RepeatIcon, Snowflake, Target, X } from "lucide-react";
 import type { HabitListItem } from "./graphql/query";
 import { weekdayLabels } from "./weekdays";
 import { MonthlyCalendarHeader } from "./MonthlyCalendarHeader";
 
-const numberFormat = new Intl.NumberFormat("fa-IR");
-const dateFormat = new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeZone: "UTC" });
-const monthFormat = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", { month: "long", year: "numeric", timeZone: "UTC" });
+const numberFormat = new Intl.NumberFormat(intlLocale);
+const dateFormat = new Intl.DateTimeFormat(intlLocale, { dateStyle: "short", timeZone: "UTC" });
+const monthFormat = new Intl.DateTimeFormat(`${intlLocale}-u-ca-gregory`, { month: "long", year: "numeric", timeZone: "UTC" });
 const weekdayFormat = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" });
 const rowSurface = "border-y border-border bg-card";
 const dayCell = `${rowSurface} relative isolate text-center last:rounded-e-2xl last:border-e`;
@@ -14,13 +15,13 @@ const marker = "relative z-10 inline-flex size-8 items-center justify-center rou
 function formatFrequency({ frequency, targetOccurrences }: HabitListItem["schedule"]) {
   switch (frequency) {
     case "DAILY":
-      return "روزانه";
+      return t("daily");
     case "SPECIFIC_DAYS":
-      return "روزهای مشخص";
+      return t("specificDays");
     case "TIMES_PER_WEEK":
-      return targetOccurrences === null ? "هفتگی" : `${numberFormat.format(targetOccurrences)} بار در هفته`;
+      return targetOccurrences === null ? t("weekly") : t("weeklyFrequency", numberFormat.format(targetOccurrences));
     case "TIMES_PER_MONTH":
-      return targetOccurrences === null ? "ماهانه" : `${numberFormat.format(targetOccurrences)} بار در ماه`;
+      return targetOccurrences === null ? t("monthly") : t("monthlyFrequency", numberFormat.format(targetOccurrences));
   }
 }
 
@@ -50,30 +51,30 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={headingId} className="flex items-center gap-2 text-lg font-semibold">
           <CalendarDays aria-hidden="true" className="size-5 text-primary" />
-          {monthly ? "نمای ماه" : "نمای هفته"}
+          {monthly ? t("monthView") : t("weekView")}
           {monthly && <span className="text-sm font-normal text-muted-foreground">{monthFormat.format(firstDate)}</span>}
         </h2>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2"><Check aria-hidden="true" className="size-3 text-success" /> انجام‌شده</span>
-          <span className="flex items-center gap-2"><Flame aria-hidden="true" className="size-3 fill-current text-warning" /> تداوم فعلی</span>
-          <span className="flex items-center gap-2"><X aria-hidden="true" className="size-3 text-destructive" /> قطع تداوم</span>
-          <span className="flex items-center gap-2"><Snowflake aria-hidden="true" className="size-3 text-info" /> نوبت ازدست‌رفته، دارای سهمیهٔ ارفاق</span>
-          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-muted-foreground" /> قابل ثبت</span>
-          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full border border-muted-foreground/50" /> آینده یا بدون برنامه</span>
+          <span className="flex items-center gap-2"><Check aria-hidden="true" className="size-3 text-success" />{" "}{t("completed")}</span>
+          <span className="flex items-center gap-2"><Flame aria-hidden="true" className="size-3 fill-current text-warning" />{" "}{t("currentStreak")}</span>
+          <span className="flex items-center gap-2"><X aria-hidden="true" className="size-3 text-destructive" />{" "}{t("streakBreak")}</span>
+          <span className="flex items-center gap-2"><Snowflake aria-hidden="true" className="size-3 text-info" />{" "}{t("missedWithAGraceDay")}</span>
+          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-muted-foreground" />{" "}{t("availableToCheckIn")}</span>
+          <span className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full border border-muted-foreground/50" />{" "}{t("futureOrUnscheduled")}</span>
         </div>
       </div>
       {monthly && <MonthlyCalendarHeader habits={visibleHabits} days={days} today={today} />}
       <div className="w-full min-w-0 overflow-x-auto rounded-2xl [contain:inline-size] [scrollbar-color:var(--ring)_var(--muted)] [scrollbar-width:thin]">
         {visibleHabits.length === 0 ? (
-          <p className="p-5 text-sm text-muted-foreground">{monthly ? "این ماه" : "این هفته"} عادت فعالی وجود ندارد.</p>
+          <p className="p-5 text-sm text-muted-foreground">{monthly ? t("thisMonth") : t("thisWeek")}{" "}{t("hasNoActiveHabits")}</p>
         ) : (
           <table aria-labelledby={headingId} className="w-full min-w-[50rem] table-fixed border-separate border-spacing-x-0 border-spacing-y-2 text-sm"
             style={monthly ? { minWidth: 400 + days.length * 46 } : undefined}>
             <thead className="text-xs text-muted-foreground">
               <tr>
-                <th scope="col" className={`w-36 px-4 py-3 text-start ${monthly ? "sticky start-0 z-10 bg-card" : ""}`}>عادت</th>
-                <th scope="col" className="w-32 px-3 py-3 text-start">تکرار</th>
-                <th scope="col" className="w-32 px-3 py-3 text-start">شروع و پایان</th>
+                <th scope="col" className={`w-36 px-4 py-3 text-start ${monthly ? "sticky start-0 z-10 bg-card" : ""}`}>{t("habit")}</th>
+                <th scope="col" className="w-32 px-3 py-3 text-start">{t("frequency")}</th>
+                <th scope="col" className="w-32 px-3 py-3 text-start">{t("startAndEnd")}</th>
                 {days.map(({ dayNumber, label, date }) => (
                   <th key={date} scope="col" aria-current={date === today ? "date" : undefined}
                     title={monthly ? `${label} ${numberFormat.format(dayNumber)}` : undefined}
@@ -98,8 +99,8 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                   </th>
                   <td className={`${rowSurface} px-3 text-xs text-muted-foreground`}>{formatFrequency(schedule)}</td>
                   <td className={`${rowSurface} space-y-1 px-3 py-2 text-xs text-muted-foreground`}>
-                    <div>شروع <time dateTime={startDate}>{dateFormat.format(new Date(`${startDate}T00:00:00Z`))}</time></div>
-                    <div>بدون تاریخ پایان</div>
+                    <div>{t("start")}{" "}<time dateTime={startDate}>{dateFormat.format(new Date(`${startDate}T00:00:00Z`))}</time></div>
+                    <div>{t("noEndDate")}</div>
                   </td>
                   {days.map(({ day, date, label, dayNumber }, index) => {
                     const planned = date >= startDate && (schedule.frequency !== "SPECIFIC_DAYS" || schedule.days.includes(day));
@@ -116,7 +117,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                     const track = <span aria-hidden="true" className={`pointer-events-none absolute top-1/2 h-0.5 -translate-y-1/2 bg-border ${index === 0 ? "start-1/2" : "start-0"} ${index === days.length - 1 ? "end-1/2" : "end-0"}`} />;
                     if (locked) {
                       const Icon = streakBroke ? X : Snowflake;
-                      const label = streakBroke ? "قطع تداوم" : "روز ارفاق";
+                      const label = streakBroke ? t("streakBreak") : t("graceDay");
                       return (
                         <td key={date} className={dayCell}>
                           {track}
@@ -132,7 +133,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                         {track}
                         {canToggle ? (
                           <button type="button" disabled={saving} aria-pressed={completed}
-                            aria-label={`${name}، ${label} ${numberFormat.format(dayNumber)}: ${completed ? "لغو انجام" : "ثبت انجام"}${onStreak ? "، تداوم فعلی" : ""}`}
+                            aria-label={t("habitCheckInLabel", name, label, numberFormat.format(dayNumber), completed ? t("undoCheckIn") : t("checkIn"), onStreak ? t("currentStreak2") : "")}
                             onClick={() => void onToggle(habit, date)}
                             className={`${marker} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 ${color}`}>
                             {completed ? <Mark aria-hidden="true" className={onStreak ? "size-4 fill-current" : "size-4"} />
@@ -140,7 +141,7 @@ export function HabitCalendarOverview({ habits, today, start, period, saving, on
                           </button>
                         ) : (
                           <>
-                            <span className="sr-only">{planned ? "روز آینده" : "بدون برنامه"}</span>
+                            <span className="sr-only">{planned ? t("futureDate") : t("unscheduled")}</span>
                             <span aria-hidden="true" className={`${marker} border-border bg-background`} />
                           </>
                         )}

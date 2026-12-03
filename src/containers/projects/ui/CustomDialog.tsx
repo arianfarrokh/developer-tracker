@@ -1,5 +1,6 @@
 "use client";
 
+import { translate as t } from "@/i18n";
 import {
   Dialog,
   DialogContent,
@@ -78,15 +79,15 @@ export function AddProjectDialog({
               tecknologies: values.tecknologies,
             },
           },
-          refetchQueries: [{ query: AllProjectsQueryResult }],
+          refetchQueries: [{ query: AllProjectsQueryResult }, "DashboardEntitiesCount"],
         });
 
         helpers.resetForm();
         setTechnologyInput("");
         onOpenChange(false);
-        success("موفق", ["پروژه با موفقیت ایجاد شد."]);
+        success(t("success"), [t("projectCreatedSuccessfully")]);
       } catch {
-        showError("خطا", ["ایجاد پروژه ناموفق بود. دوباره تلاش کنید."]);
+        showError(t("error"), [t("couldNotCreateTheProjectTryAgain")]);
       } finally {
         helpers.setSubmitting(false);
       }
@@ -120,13 +121,9 @@ export function AddProjectDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[min(90vh,720px)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
-        <DialogHeader className="space-y-2 border-b border-border/60 bg-muted/20 px-5 py-5 text-right sm:px-6">
-          <DialogTitle className="text-xl font-semibold tracking-tight">
-            افزودن پروژه جدید
-          </DialogTitle>
-          <DialogDescription className="text-pretty leading-relaxed">
-            اطلاعات پروژه‌ات رو وارد کن و فضای کارت رو بساز.
-          </DialogDescription>
+        <DialogHeader className="space-y-2 border-b border-border/60 bg-muted/20 px-5 py-5 text-start sm:px-6">
+          <DialogTitle className="text-xl font-semibold tracking-tight">{t("addANewProject")}</DialogTitle>
+          <DialogDescription className="text-pretty leading-relaxed">{t("enterYourProjectDetails")}</DialogDescription>
         </DialogHeader>
 
         <form
@@ -136,28 +133,26 @@ export function AddProjectDialog({
         >
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
             <section className="space-y-4 rounded-xl border border-border/60 bg-muted/15 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                اطلاعات اصلی
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">{t("basicInformation")}</p>
               <CustomInputWithLabel
                 id="name"
                 name="name"
-                label="نام پروژه"
+                label={t("projectName")}
                 value={formik.values.name}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                placeholder="مثلاً وب‌سایت فروشگاهی"
+                placeholder={t("forExampleAnOnlineStore")}
                 error={formik.touched.name ? formik.errors.name : undefined}
               />
 
               <CustomInputWithLabel
                 id="description"
                 name="description"
-                label="توضیحات"
+                label={t("description")}
                 value={formik.values.description}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                placeholder="توضیح کوتاهی درباره پروژه..."
+                placeholder={t("aBriefDescriptionOfTheProject")}
                 multiline
                 rows={3}
                 error={
@@ -169,17 +164,15 @@ export function AddProjectDialog({
             </section>
 
             <section className="space-y-3 rounded-xl border border-border/60 bg-muted/15 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                ظاهر کارت
-              </p>
-              <Label>رنگ پروژه</Label>
+              <p className="text-xs font-medium text-muted-foreground">{t("cardAppearance")}</p>
+              <Label>{t("projectColor")}</Label>
               <div className="flex flex-wrap items-center gap-2.5">
                 {colors.map((color) => (
                   <button
                     key={color}
                     type="button"
                     onClick={() => formik.setFieldValue("color", color)}
-                    aria-label={`انتخاب رنگ ${color}`}
+                    aria-label={t("chooseNamedColor", color)}
                     aria-pressed={formik.values.color === color}
                     className={cn(
                       "size-9 rounded-full border-2 shadow-sm transition-transform hover:scale-105",
@@ -193,14 +186,14 @@ export function AddProjectDialog({
 
                 <label
                   className="relative flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-border bg-background shadow-sm"
-                  title="رنگ دلخواه"
+                  title={t("customColor")}
                 >
                   <input
                     type="color"
                     name="color"
                     value={formik.values.color}
                     onChange={formik.handleChange}
-                    aria-label="انتخاب رنگ دلخواه"
+                    aria-label={t("chooseACustomColor")}
                     className="absolute inset-0 size-full cursor-pointer border-0 bg-transparent opacity-0"
                   />
                   <span
@@ -212,12 +205,8 @@ export function AddProjectDialog({
             </section>
 
             <section className="space-y-3 rounded-xl border border-border/60 bg-muted/15 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                تکنولوژی‌ها
-              </p>
-              <Label htmlFor="technology-input" className="sr-only">
-                تکنولوژی‌ها
-              </Label>
+              <p className="text-xs font-medium text-muted-foreground">{t("technologies2")}</p>
+              <Label htmlFor="technology-input" className="sr-only">{t("technologies2")}</Label>
 
               <div className="flex gap-2">
                 <Input
@@ -230,7 +219,7 @@ export function AddProjectDialog({
                       handleAddTechnology();
                     }
                   }}
-                  placeholder="مثلاً Next.js"
+                  placeholder={t("forExampleNextJs")}
                   dir="ltr"
                   className="text-left"
                 />
@@ -241,9 +230,7 @@ export function AddProjectDialog({
                   onClick={handleAddTechnology}
                   disabled={!technologyInput.trim()}
                   className="shrink-0"
-                >
-                  افزودن
-                </Button>
+                >{t("add")}</Button>
               </div>
 
               {formik.submitCount > 0 && formik.errors.tecknologies && (
@@ -260,9 +247,7 @@ export function AddProjectDialog({
                 )}
               >
                 {formik.values.tecknologies.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    هنوز تکنولوژی اضافه نکردی
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("noTechnologiesAddedYet")}</p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     {formik.values.tecknologies.map((technology) => (
@@ -276,7 +261,7 @@ export function AddProjectDialog({
                         <button
                           type="button"
                           onClick={() => handleRemoveTechnology(technology)}
-                          aria-label={`حذف ${technology}`}
+                          aria-label={t("deleteNamedItem", technology)}
                           className="rounded-full px-0.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                         >
                           ×
@@ -289,13 +274,11 @@ export function AddProjectDialog({
             </section>
 
             <section className="space-y-4 rounded-xl border border-border/60 bg-muted/15 p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                پیشرفت و وضعیت
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">{t("progressAndStatus")}</p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="project-progress">درصد پیشرفت</Label>
+                  <Label htmlFor="project-progress">{t("progressPercentage")}</Label>
                   <div className="relative">
                     <Input
                       id="progress"
@@ -314,7 +297,7 @@ export function AddProjectDialog({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="progress-mode">حالت پیشرفت</Label>
+                  <Label htmlFor="progress-mode">{t("progressMode")}</Label>
                   <select
                     id="progressMode"
                     name="progressMode"
@@ -322,14 +305,14 @@ export function AddProjectDialog({
                     onChange={formik.handleChange}
                     className={selectClassName}
                   >
-                    <option value="AUTOMATIC">خودکار</option>
-                    <option value="MANUAL">دستی</option>
+                    <option value="AUTOMATIC">{t("automatic")}</option>
+                    <option value="MANUAL">{t("manual")}</option>
                   </select>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="project-status">وضعیت پروژه</Label>
+                <Label htmlFor="project-status">{t("projectStatus")}</Label>
                 <select
                   id="projectStatus"
                   name="projectStatus"
@@ -337,11 +320,11 @@ export function AddProjectDialog({
                   onChange={formik.handleChange}
                   className={selectClassName}
                 >
-                  <option value="ACTIVE">فعال</option>
-                  <option value="PLANNING">در حال برنامه‌ریزی</option>
-                  <option value="PAUSED">متوقف‌شده</option>
-                  <option value="DONE">تکمیل‌شده</option>
-                  <option value="ARCHIVED">بایگانی</option>
+                  <option value="ACTIVE">{t("active")}</option>
+                  <option value="PLANNING">{t("planning")}</option>
+                  <option value="PAUSED">{t("paused")}</option>
+                  <option value="DONE">{t("completed2")}</option>
+                  <option value="ARCHIVED">{t("archived2")}</option>
                 </select>
               </div>
 
@@ -369,7 +352,7 @@ export function AddProjectDialog({
                         : "text-muted-foreground",
                     )}
                   />
-                  <span className="text-sm font-medium">سنجاق کردن پروژه</span>
+                  <span className="text-sm font-medium">{t("pinProject")}</span>
                 </div>
               </label>
             </section>
@@ -381,16 +364,14 @@ export function AddProjectDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
               className="sm:min-w-[6.5rem]"
-            >
-              انصراف
-            </Button>
+            >{t("cancel2")}</Button>
             <Button
               type="submit"
               className="gap-2 sm:min-w-[10rem]"
               disabled={loading || formik.isSubmitting}
             >
               <Plus className="size-4" />
-              {loading ? "در حال ایجاد پروژه..." : "ایجاد پروژه"}
+              {loading ? t("creatingProject") : t("createProject")}
             </Button>
           </div>
         </form>

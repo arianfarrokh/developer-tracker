@@ -1,4 +1,6 @@
 // Solar Hijri (Persian) calendar utilities
+import { locale, translate as t } from "@/i18n";
+
 export interface PersianDate {
   year: number
   month: number
@@ -13,22 +15,22 @@ export interface GregorianDate {
 
 // Persian month names
 export const PERSIAN_MONTHS = [
-  "فروردین",
-  "اردیبهشت",
-  "خرداد",
-  "تیر",
-  "مرداد",
-  "شهریور",
-  "مهر",
-  "آبان",
-  "آذر",
-  "دی",
-  "بهمن",
-  "اسفند",
+  t("farvardin"),
+  t("ordibehesht"),
+  t("khordad"),
+  t("tir"),
+  t("mordad"),
+  t("shahrivar"),
+  t("mehr"),
+  t("aban"),
+  t("azar"),
+  t("dey"),
+  t("bahman"),
+  t("esfand"),
 ]
 
 // Persian weekday names
-export const PERSIAN_WEEKDAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"]
+export const PERSIAN_WEEKDAYS = [t("saturday"), t("sunday"), t("monday"), t("tuesday"), t("wednesday"), t("thursday"), t("friday")]
 
 // Check if a Persian year is leap
 export function isPersianLeapYear(year: number): boolean {
@@ -193,7 +195,7 @@ export function formatPersianDate(date: PersianDate, includeWeekday = false): st
     const jsDate = new Date(gDate.year, gDate.month - 1, gDate.day)
     const weekdayIndex = (jsDate.getDay() + 1) % 7 // Adjust for Persian week starting on Saturday
     const weekdayName = PERSIAN_WEEKDAYS[weekdayIndex]
-    return `${weekdayName}، ${day} ${monthName} ${year}`
+    return t("weekdayAndDate", weekdayName, day, monthName, year)
   }
 
   return `${day} ${monthName} ${year}`
@@ -215,6 +217,9 @@ export function persianToJsDate(pDate: PersianDate): Date {
 }
 
 export function formatPersianNumber(num: number | string): string {
+  const text = String(num)
+  if (locale === "en") return text
+
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
-  return num.toString().replace(/\d/g, (digit) => persianDigits[Number.parseInt(digit)])
+  return text.replace(/\d/g, (digit) => persianDigits[Number.parseInt(digit)])
 }
