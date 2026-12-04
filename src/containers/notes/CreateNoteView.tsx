@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import { useMutation } from "@apollo/client/react";
 import type { SelectionBookmark } from "@tiptap/pm/state";
@@ -160,7 +161,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
             <Link href="/notes" className="rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent focus-visible:outline">
               <X className="me-1 inline-block size-4" aria-hidden="true" />{t("cancel2")}</Link>
             <Button type="submit" className="px-4" disabled={!editor || saving}>
-              <Check aria-hidden="true" />
+              {saving ? <LoadingAnimation /> : <Check aria-hidden="true" />}
               {saving ? t("saving2") : note ? t("saveChanges") : t("saveNote")}
             </Button>
           </div>

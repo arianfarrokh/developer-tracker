@@ -1,5 +1,6 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -188,9 +189,7 @@ export default function WorkItemView({
   const hasTask = Boolean(savedItem.task.trim());
 
   if (loading && !workItem) {
-    return (
-      <div className="w-full px-4 py-8 text-sm text-muted-foreground sm:px-6 lg:px-10">{t("loading2")}</div>
-    );
+    return <MainLoading className="min-h-[40vh]" label={t("loading2")} />;
   }
 
   if (queryError) {

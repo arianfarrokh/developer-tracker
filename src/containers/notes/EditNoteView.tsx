@@ -1,5 +1,6 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import { useQuery } from "@apollo/client/react";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export default function EditNoteView({ id }: { id: string }) {
     if (loadFailed) showError(t("thisNoteIsUnavailableForEditing"));
   }, [loadFailed, showError]);
 
-  if (loading) return <p role="status">{t("loadingNote")}</p>;
+  if (loading) return <MainLoading className="min-h-[40vh]" label={t("loadingNote")} />;
   if (loadFailed || !note) {
     return <Link href="/notes" className="text-primary underline">{t("backToNotes")}</Link>;
   }

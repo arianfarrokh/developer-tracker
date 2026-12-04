@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import { CustomInputWithLabel } from "@/components/input/CustomInputWithLable";
 import { Button } from "@/components/ui/button";
@@ -163,7 +164,8 @@ export function AddGoalDialog({
               className="gap-2 sm:min-w-36"
             >
               <Plus className="size-4" />
-              {loading ? t("creating") : t("createGoal")}
+              {formik.isSubmitting && <LoadingAnimation />}
+              {formik.isSubmitting ? t("creating") : t("createGoal")}
             </Button>
           </div>
         </form>

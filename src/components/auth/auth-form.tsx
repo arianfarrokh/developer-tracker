@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff, LockKeyhole, Mail, Signal, Wifi, BatteryFull } from "lucide-react";
@@ -168,6 +169,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {error && <p className={styles.error} role="alert">{error}</p>}
 
           <button className={styles.submit} type="submit" disabled={pending}>
+            {pending && <LoadingAnimation />}
             {signup
               ? t(pending ? "authSigningUp" : "authSignUp")
               : t(pending ? "authSigningIn" : "authSignIn")}

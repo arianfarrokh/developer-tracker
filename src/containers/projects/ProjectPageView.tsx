@@ -1,11 +1,11 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { useState } from "react";
 import MainCard from "@/components/cards/MainCard";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { AddProjectDialog } from "@/containers/projects/ui/CustomDialog";
 import { AllProjectsQueryResult } from "./graphql/query";
-import { LoadingProjects } from "./ui/LoadingProjects";
 import { EmptyProjectsState } from "./ui/EmptyProjectsState";
 import ProjectHeader from "./ui/ProjectHeader";
 import { updateProjectMutation } from "./graphql/mutation";
@@ -54,7 +54,7 @@ export default function ProjectsPageView() {
   };
 
   if (loading || UpdateLoading) {
-    return <LoadingProjects />;
+    return <MainLoading className="min-h-[40vh]" />;
   }
 
   return (

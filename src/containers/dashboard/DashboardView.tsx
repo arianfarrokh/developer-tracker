@@ -1,5 +1,6 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { intlLocale } from "@/i18n";
 import { useTranslation } from "@/hooks/use-translation";
 import { skipToken, useQuery } from "@apollo/client/react";
@@ -52,6 +53,12 @@ export function DashboardView() {
   const habitsQuery = useQuery(allHabitsQuery, today ? {
     variables: { weekStart, monthStart: `${today.slice(0, 7)}-01` },
   } : skipToken);
+
+  const waitingForPage = [projectsQuery, workItemsQuery, goalsQuery, habitsQuery].some(
+    ({ loading, data }) => loading && !data,
+  ) || (summaryLoading && !summaryData);
+
+  if (waitingForPage) return <MainLoading className="min-h-[40vh]" />;
 
   const projects = projectsQuery.data?.result ?? [];
   const counts = summaryData?.dashboardEntitiesCount;

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Fragment, type ReactNode, useEffect, useSyncExternalStore } from "react";
+import { MainLoading } from "@/components/shared/main-loading";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange);
@@ -25,5 +26,5 @@ export function SessionGate({ children }: { children: ReactNode }) {
   }, [router, token]);
 
   // Remount the providers if another tab switches accounts.
-  return token ? <Fragment key={token}>{children}</Fragment> : null;
+  return token ? <Fragment key={token}>{children}</Fragment> : <MainLoading />;
 }

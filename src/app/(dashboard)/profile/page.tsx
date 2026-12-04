@@ -1,5 +1,6 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { useQuery } from "@tanstack/react-query";
 import { UserIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ export default function ProfilePage() {
       <h1 id="profile-title" className="text-xl font-semibold">{t("accountProfile")}</h1>
       <Card>
         <CardContent>
-          {isPending && <p role="status" className="text-muted-foreground">{t("loading")}</p>}
+          {isPending && <MainLoading className="min-h-48" />}
           {isError && (
             <div className="flex flex-wrap items-center gap-3">
               <p role="alert">{t("accountProfileError")}</p>

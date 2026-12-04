@@ -1,9 +1,9 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import {
   TrackerCard,
-  TrackerCardSkeleton,
   type SaveTrackerWorkItemsInput,
   type TrackerCardData,
   type TrackerCardWorkItem,
@@ -31,8 +31,6 @@ import {
 } from "./workItemStatusApi";
 import { DeleteGoalDialog } from "./ui/DeleteGoalDialog";
 import EditGoalDialog from "./ui/EditGoalDialog";
-
-const SKELETON_COUNT = 6;
 
 export function GoalPageView() {
   const router = useRouter();
@@ -264,16 +262,7 @@ export function GoalPageView() {
 );
 
   if (loading) {
-    return (
-      <div className="space-y-8 px-4 sm:px-6 lg:px-10">
-        <GoalHeader goalsCount={0} />
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
-            <TrackerCardSkeleton key={index} />
-          ))}
-        </div>
-      </div>
-    );
+    return <MainLoading className="min-h-[40vh]" />;
   }
 
   const handleDeleted = () => {

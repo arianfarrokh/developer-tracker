@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import type { CSSProperties } from "react";
 import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,7 +24,6 @@ import {
   Check,
   CheckCircle2,
   Circle,
-  LoaderCircle,
   Pencil,
   Plus,
   Trash2,
@@ -455,7 +455,7 @@ export function TrackerCard({
                 onClick={() => void handleSaveChanges()}
               >
                 {isSavingChanges ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
+                  <LoadingAnimation />
                 ) : (
                   <Check className="size-3.5" />
                 )}

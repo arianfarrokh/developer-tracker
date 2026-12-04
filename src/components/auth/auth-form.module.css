@@ -241,6 +241,10 @@
 }
 
 .submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 49px;
   margin-top: 10px;
   border: 1px solid #ffb078;

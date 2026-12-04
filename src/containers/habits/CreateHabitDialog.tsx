@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import { intlLocale, translate as t } from "@/i18n";
 import { useApolloClient, useMutation } from "@apollo/client/react";
 import { Pencil, PlusIcon } from "lucide-react";
@@ -186,7 +187,10 @@ export function CreateHabitDialog({ habit }: { habit?: HabitListItem }) {
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" disabled={loading} onClick={() => changeOpen(false)}>{t("cancel2")}</Button>
-            <Button type="submit" disabled={loading}>{loading ? t("saving2") : habit ? t("saveChanges") : t("createHabit")}</Button>
+            <Button type="submit" disabled={loading}>
+              {loading && <LoadingAnimation />}
+              {loading ? t("saving2") : habit ? t("saveChanges") : t("createHabit")}
+            </Button>
           </div>
         </form>
       </DialogContent>

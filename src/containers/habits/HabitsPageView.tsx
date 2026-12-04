@@ -1,5 +1,6 @@
 "use client";
 
+import { MainLoading } from "@/components/shared/main-loading";
 import { intlLocale, translate as t } from "@/i18n";
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/react";
 import { CalendarDays, Check, Flame, RepeatIcon, Settings, Target, Trophy } from "lucide-react";
@@ -10,7 +11,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Skeleton } from "@/components/ui/skeleton";
 import { allHabitsQuery, type HabitListItem } from "./graphql/query";
 import { CreateHabitDialog } from "./CreateHabitDialog";
 import { DeleteHabitDialog } from "./DeleteHabitDialog";
@@ -178,7 +178,7 @@ export function HabitsPageView() {
                 <DialogDescription>{t("editOrDeleteSavedHabits")}</DialogDescription>
               </DialogHeader>
               {loading ? (
-                <p role="status" className="text-sm text-muted-foreground">{t("loadingHabits")}</p>
+                <MainLoading className="min-h-48" label={t("loadingHabits")} />
               ) : error ? (
                 <p className="text-sm text-muted-foreground">{t("couldNotLoadHabits")}</p>
               ) : habits.length === 0 ? (
@@ -255,12 +255,7 @@ export function HabitsPageView() {
       )}
 
       {loading ? (
-        <div role="status" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <span className="sr-only">{t("loadingHabits2")}</span>
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} aria-hidden="true" className="h-32 rounded-xl" />
-          ))}
-        </div>
+        <MainLoading className="min-h-[40vh]" label={t("loadingHabits2")} />
       ) : error ? (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-5">
           <p className="text-sm">{t("couldNotLoadHabits")}</p>

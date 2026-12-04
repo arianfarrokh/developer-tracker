@@ -1,4 +1,5 @@
 "use client";
+import { MainLoading } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import { useQuery } from "@apollo/client/react";
 import Link from "next/link";
@@ -11,9 +12,11 @@ import { DeleteNoteDialog } from "./ui/DeleteNoteDialog";
 
 export default function NoteView() {
   const [deletedNoteIds, setDeletedNoteIds] = useState<string[]>([]);
-  const { data } = useQuery(allNotesQuery, {
+  const { data, loading } = useQuery(allNotesQuery, {
     fetchPolicy: "no-cache",
   });
+
+  if (loading && !data) return <MainLoading className="min-h-[40vh]" />;
 
   const notes = (data?.result ?? []).filter(({ id }) => !deletedNoteIds.includes(id));
   const sortedNotes = notes.sort(

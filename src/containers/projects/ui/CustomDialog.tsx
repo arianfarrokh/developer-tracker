@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadingAnimation } from "@/components/shared/main-loading";
 import { translate as t } from "@/i18n";
 import {
   Dialog,
@@ -371,7 +372,8 @@ export function AddProjectDialog({
               disabled={loading || formik.isSubmitting}
             >
               <Plus className="size-4" />
-              {loading ? t("creatingProject") : t("createProject")}
+              {formik.isSubmitting && <LoadingAnimation />}
+              {formik.isSubmitting ? t("creatingProject") : t("createProject")}
             </Button>
           </div>
         </form>
