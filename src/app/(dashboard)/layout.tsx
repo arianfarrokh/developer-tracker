@@ -1,4 +1,5 @@
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
+import { SessionGate } from "@/components/shared/session-gate";
 import { SetupVerification } from "@/components/shared/setup-verification";
 import { AppProviders } from "@/providers/app-providers";
 
@@ -8,9 +9,11 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <AppProviders>
-      <SetupVerification />
-      <DashboardLayout>{children}</DashboardLayout>
-    </AppProviders>
+    <SessionGate>
+      <AppProviders>
+        <SetupVerification />
+        <DashboardLayout>{children}</DashboardLayout>
+      </AppProviders>
+    </SessionGate>
   );
 }

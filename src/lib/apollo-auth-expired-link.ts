@@ -1,9 +1,14 @@
 import { ApolloLink } from "@apollo/client";
+import { ServerError } from "@apollo/client/errors";
 import { tap } from "rxjs/operators";
 
 /** GraphQL extensions.code when token is missing or invalid */
 const AUTH_NOT_AUTHENTICATED = "AUTH_NOT_AUTHENTICATED";
 const AUTH_NOT_AUTHORIZED = "AUTH_NOT_AUTHORIZED";
+
+function isAuthFailure(status: number | undefined) {
+  return status === 401 || status === 403;
+}
 
 const isAuthExemptPath = (pathname: string) => {
   if (pathname === "/login" || pathname.startsWith("/login/")) return true;
@@ -17,29 +22,34 @@ const getLoginPathForCurrentApp = (pathname: string) => {
   return "/login";
 };
 
-/**
- * When the API returns GRAPHQL errors with extensions.code === AUTH_NOT_AUTHENTICATED,
- * clears the token and redirects to the correct login page (admin vs user).
- */
+function redirectToLogin() {
+  if (typeof window === "undefined") return;
+  const { pathname } = window.location;
+  if (isAuthExemptPath(pathname)) return;
+
+  localStorage.removeItem("token");
+  window.location.replace(getLoginPathForCurrentApp(pathname));
+}
+
 export const createAuthExpiryRedirectLink = () =>
-  new ApolloLink((_operation, forward) =>
-    forward(_operation).pipe(
-      tap((result) => {
-        if (typeof window === "undefined") return;
-
-        const errs = result.errors;
-        if (errs == null || errs.length === 0) return;
-
-        const hitsAuth = errs.some(
-          (e) => e.extensions?.code === AUTH_NOT_AUTHENTICATED || e.extensions?.code === AUTH_NOT_AUTHORIZED,
-        );
-        if (!hitsAuth) return;
-
-        if (isAuthExemptPath(window.location.pathname)) return;
-
-        localStorage.removeItem("token");
-        const next = getLoginPathForCurrentApp(window.location.pathname);
-        window.location.replace(next);
+  new ApolloLink((operation, forward) =>
+    forward(operation).pipe(
+      tap({
+        next(result) {
+          const hitsAuth = result.errors?.some(
+            (error) => error.extensions?.code === AUTH_NOT_AUTHENTICATED
+              || error.extensions?.code === AUTH_NOT_AUTHORIZED,
+          );
+          if (hitsAuth || isAuthFailure(operation.getContext().response?.status)) {
+            redirectToLogin();
+          }
+        },
+        error(error) {
+          const status = ServerError.is(error)
+            ? error.statusCode
+            : operation.getContext().response?.status;
+          if (isAuthFailure(status)) redirectToLogin();
+        },
       }),
     ),
   );
