@@ -1,6 +1,10 @@
 import type { MessageKey } from "./fa";
 
 export const en = {
+  accountMenu: "Account menu",
+  accountProfile: "Profile",
+  accountSignOut: "Sign out",
+  accountProfileError: "Couldn’t load your profile.",
   authForgotPassword: "Forgot password?",
   authResetUnavailable: "Password reset by email is not available yet.",
   authBackToLogin: "Back to sign in",

@@ -2,14 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Mail, Signal, Wifi, BatteryFull } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 import styles from "./auth-form.module.css";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
-  const router = useRouter();
   const { t, direction, locale } = useTranslation();
   const signup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
@@ -60,11 +58,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         setError(t(signup ? "authSignupFailed" : "authLoginFailed"));
         return;
       }
-      if (signup) {
-        router.replace("/login");
-        return;
-      }
-
       const { accessToken } = await response.json();
       if (typeof accessToken !== "string" || !accessToken) {
         setError(t("authMissingToken"));

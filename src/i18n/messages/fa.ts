@@ -1,4 +1,8 @@
 export const fa = {
+  accountMenu: "منوی حساب کاربری",
+  accountProfile: "پروفایل",
+  accountSignOut: "خروج",
+  accountProfileError: "پروفایل شما بارگیری نشد.",
   authForgotPassword: "فراموشی رمز عبور",
   authResetUnavailable: "بازیابی رمز عبور از طریق ایمیل هنوز فعال نیست.",
   authBackToLogin: "بازگشت به صفحه ورود",
@@ -24,7 +28,7 @@ export const fa = {
   authHasAccount: "حساب کاربری دارید؟",
   authSignUpLink: "ثبت‌نام کنید",
   authSignInLink: "وارد شوید",
-  authInvalidCredentials: "ایمیل یا رمز عبور نادرست است.",
+  authInvalidCredentials: "نام کاربری یا رمز عبور اشتباه است.",
   authRateLimited: "تعداد تلاش‌ها زیاد است. یک دقیقه دیگر دوباره امتحان کنید.",
   authEmailTaken: "این ایمیل قبلاً ثبت شده است.",
   authSignupFailed: "ثبت‌نام انجام نشد. اطلاعات را بررسی کنید و دوباره تلاش کنید.",

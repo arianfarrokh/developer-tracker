@@ -1,6 +1,7 @@
 import { ApolloLink } from "@apollo/client";
 import { ServerError } from "@apollo/client/errors";
 import { tap } from "rxjs/operators";
+import { signOut } from "./session";
 
 /** GraphQL extensions.code when token is missing or invalid */
 const AUTH_NOT_AUTHENTICATED = "AUTH_NOT_AUTHENTICATED";
@@ -27,8 +28,7 @@ function redirectToLogin() {
   const { pathname } = window.location;
   if (isAuthExemptPath(pathname)) return;
 
-  localStorage.removeItem("token");
-  window.location.replace(getLoginPathForCurrentApp(pathname));
+  signOut(getLoginPathForCurrentApp(pathname));
 }
 
 export const createAuthExpiryRedirectLink = () =>

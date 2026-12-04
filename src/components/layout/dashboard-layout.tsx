@@ -1,11 +1,14 @@
 "use client";
 
 import { useTranslation } from "@/hooks/use-translation";
-import { LayoutDashboardIcon } from "lucide-react";
+import { LayoutDashboardIcon, LogOutIcon, UserCircleIcon, UserIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AppSidebar, dashboardNavItems } from "@/components/layout/app-sidebar";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
+import { signOut } from "@/lib/session";
 import {
   SidebarInset,
   SidebarProvider,
@@ -19,7 +22,7 @@ type DashboardLayoutProps = {
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   const { t } = useTranslation();
   const pathname = usePathname();
-  const section = dashboardNavItems.find(({ href }) =>
+  const section = pathname === "/profile" ? { href: "/profile", title: t("accountProfile") } : dashboardNavItems.find(({ href }) =>
     pathname === href || pathname.startsWith(href + "/"),
   );
 
@@ -46,6 +49,27 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               </>
             )}
           </nav>
+          <div className="ms-auto">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button type="button" variant="ghost" size="icon-sm" className="rounded-full" />}
+                aria-label={t("accountMenu")}
+                title={t("accountMenu")}
+              >
+                <UserCircleIcon aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-36">
+                <DropdownMenuItem render={<Link href="/profile" />} className="min-h-9">
+                  <UserIcon aria-hidden="true" />
+                  {t("accountProfile")}
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={() => signOut()} className="min-h-9">
+                  <LogOutIcon aria-hidden="true" />
+                  {t("accountSignOut")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </header>
         <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5 lg:p-6">{children}</div>
       </SidebarInset>
