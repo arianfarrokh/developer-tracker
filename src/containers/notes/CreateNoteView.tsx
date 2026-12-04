@@ -19,7 +19,7 @@ import type { AllNotesQueryResultType } from "./type";
 import { DeleteNoteDialog } from "./ui/DeleteNoteDialog";
 import { NoteColorPicker } from "./ui/NoteColorPicker";
 
-const styleSelectClass = "rounded-md border border-border bg-muted px-2 py-1 text-sm text-foreground";
+const styleSelectClass = "h-7 rounded-md border border-border bg-muted px-2 text-sm text-foreground";
 const saveErrorMessage = t("couldNotSaveTheNoteTryAgain");
 
 function readNoteContent(content?: string): JSONContent | undefined {
@@ -63,7 +63,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
         role: "textbox",
         "aria-multiline": "true",
         "aria-label": t("noteBody"),
-        class: "min-h-80 space-y-4 rounded-lg px-2 py-4 text-sm leading-7 outline-none focus-visible:ring-1 focus-visible:ring-ring/50 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ms-6 [&_h1]:text-2xl [&_h2]:text-lg [&_h2]:font-bold [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-ring [&_blockquote]:ps-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-background [&_pre]:p-4 [&_pre]:text-left [&_pre]:[direction:ltr] [&_code]:text-primary",
+        class: "min-h-48 space-y-4 rounded-lg px-2 py-2 text-sm leading-7 outline-none focus-visible:ring-1 focus-visible:ring-ring/50 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ms-6 [&_h1]:text-2xl [&_h2]:text-lg [&_h2]:font-bold [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-ring [&_blockquote]:ps-3 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:bg-background [&_pre]:p-4 [&_pre]:text-left [&_pre]:[direction:ltr] [&_code]:text-primary",
       },
     },
   });
@@ -165,14 +165,14 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
             </Button>
           </div>
         </header>
-        <div className="mb-5 space-y-2">
+        <div className="mb-3 space-y-1">
           <label htmlFor="note-title" className="flex items-center gap-2 text-sm font-medium">{t("noteTitle")}<span className="text-xs font-normal text-muted-foreground">{t("required")}</span>
           </label>
           <Input
             ref={titleInput}
             id="note-title"
             placeholder={t("forExampleProjectApiSettings")}
-            className="h-11 border-border dark:bg-muted px-3 text-foreground placeholder:text-muted-foreground"
+            className="border-border dark:bg-muted"
             value={title}
             onChange={(event) => {
               const nextTitle = event.target.value;
@@ -187,7 +187,7 @@ export default function CreateNoteView({ note }: { note?: AllNotesQueryResultTyp
           <select
             aria-label={t("textStyle")}
             disabled={!editor}
-            className="border-e border-border bg-muted px-2 py-1 text-sm text-foreground"
+            className="h-7 border-e border-border bg-muted px-2 text-sm text-foreground"
             value={active?.heading ? "heading" : "paragraph"}
             onChange={(event) => {
               const chain = editor?.chain().focus();

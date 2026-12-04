@@ -129,4 +129,4 @@ export function mergeWorkItemStatusOptions(
 }
 
 export const workItemStatusSelectTriggerClassName =
-  "h-7 w-[7.25rem] max-w-[7.25rem] min-w-0 border-border/80 px-2 text-[10px] font-semibold uppercase tracking-wide shadow-none dark:bg-card/80";
+  "w-[7.25rem] max-w-[7.25rem] min-w-0 border-border/80 px-2 text-[10px] font-semibold uppercase tracking-wide shadow-none dark:bg-card/80";

@@ -95,7 +95,7 @@ export function AddGoalDialog({
         </DialogHeader>
 
         <form onSubmit={formik.handleSubmit} noValidate>
-          <div className="space-y-5 px-5 py-5 sm:px-6">
+          <div className="space-y-3 px-5 py-4 sm:px-6">
             <CustomInputWithLabel
               id="goal-title"
               name="title"
@@ -116,7 +116,7 @@ export function AddGoalDialog({
               onBlur={formik.handleBlur}
               placeholder={t("aBriefDescriptionOfTheGoal")}
               multiline
-              rows={4}
+              rows={2}
               error={
                 formik.touched.description
                   ? formik.errors.description
@@ -124,7 +124,7 @@ export function AddGoalDialog({
               }
             />
 
-            <div className="space-y-2">
+            <div className="space-y-1">
               <Label htmlFor="goal-priority">{t("priority")}</Label>
               <Input
                 id="goal-priority"

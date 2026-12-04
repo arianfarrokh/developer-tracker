@@ -48,7 +48,7 @@ export function CustomInputWithLabel(props: Props) {
   );
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1">
       <Label htmlFor={id}>{label}</Label>
 
       {props.multiline ? (
@@ -57,11 +57,11 @@ export function CustomInputWithLabel(props: Props) {
           name={name}
           value={value}
           placeholder={placeholder}
-          rows={props.rows ?? 3}
+          rows={props.rows ?? 2}
           onChange={onChange}
           onBlur={onBlur}
           aria-invalid={Boolean(error)}
-          className={cn("min-h-[5.5rem] resize-none", commonClassName)}
+          className={cn("resize-none", commonClassName)}
         />
       ) : (
         <Input

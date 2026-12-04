@@ -32,7 +32,7 @@ const PROJECT_COLORS = [
 ];
 
 const selectClassName =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
+  "h-7 w-full rounded-md border border-input bg-background px-2 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
 
 function toFormValues(project: AllProjectsQueryResultType): updateProjectType {
   return {
@@ -137,7 +137,7 @@ export function EditProjectDialog({
           onSubmit={formik.handleSubmit}
           noValidate
         >
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-6">
             <section className="space-y-4 rounded-xl border border-border/60 bg-muted/15 p-4">
               <p className="text-xs font-medium text-muted-foreground">{t("basicInformation")}</p>
               <CustomInputWithLabel
@@ -160,7 +160,7 @@ export function EditProjectDialog({
                 onBlur={formik.handleBlur}
                 placeholder={t("aBriefDescriptionOfTheProject")}
                 multiline
-                rows={3}
+                rows={2}
                 error={
                   formik.touched.description
                     ? formik.errors.description

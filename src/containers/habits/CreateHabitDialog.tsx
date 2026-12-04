@@ -14,7 +14,7 @@ import { weekdayLabels } from "./weekdays";
 import { useAlert } from "@/providers/alert-provider";
 import { habitErrorDetails } from "./habitErrors";
 
-const selectClassName = "h-9 w-full rounded-lg border border-input bg-background px-3 text-sm";
+const selectClassName = "h-7 w-full rounded-md border border-input bg-background px-2 text-sm";
 const graceAllowances = [1, 2, 3, 4, 5];
 const graceNumberFormat = new Intl.NumberFormat(intlLocale);
 const tehranDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tehran", dateStyle: "short" });
@@ -132,7 +132,7 @@ export function CreateHabitDialog({ habit }: { habit?: HabitListItem }) {
           <DialogDescription>{t("setTheHabitTargetAndRepeatSchedule")}</DialogDescription>
         </DialogHeader>
         <form noValidate onSubmit={submit} className="space-y-4">
-          <fieldset disabled={loading} className="space-y-4">
+          <fieldset disabled={loading} className="space-y-3">
             <label className="grid gap-1 text-sm">{t("habitName")}<Input name="name" defaultValue={habit?.name} required /></label>
             <label className="grid gap-1 text-sm">{t("descriptionOptional2")}<Textarea name="description" defaultValue={habit?.description ?? ""} /></label>
             <label className="grid gap-1 text-sm">{t("startDate")}<Input dir="ltr" type="date" name="startDate" min={habit ? undefined : tehranDate.format(new Date())} defaultValue={habit?.startDate} required /></label>

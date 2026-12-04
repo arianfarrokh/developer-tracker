@@ -302,7 +302,7 @@ export default function WorkItemView({
               name="description"
               label={t("description")}
               multiline
-              rows={5}
+              rows={3}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}

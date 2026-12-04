@@ -143,7 +143,7 @@ export function DashboardView() {
                 aria-label={t("filterTaskDeadlines")}
                 value={deadlineFilter}
                 onChange={(event) => setDeadlineFilter(event.target.value)}
-                className="h-7 rounded-lg border border-input bg-muted px-2 text-xs focus-visible:outline focus-visible:outline-ring"
+                className="h-7 rounded-md border border-input bg-muted px-2 text-xs focus-visible:outline focus-visible:outline-ring"
               >
                 <option value="all">{t("allDeadlines")}</option>
                 <option value="today">{t("today")}</option>

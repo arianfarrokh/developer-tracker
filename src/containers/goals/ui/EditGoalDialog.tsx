@@ -129,7 +129,7 @@ export default function EditGoalDialog({
             <DialogDescription>{t("updateYourGoalDetails")}</DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-5 py-5">
+          <div className="space-y-3 py-4">
             <CustomInputWithLabel
               id="title"
               name="title"
@@ -147,7 +147,7 @@ export default function EditGoalDialog({
               label={t("description")}
               placeholder={t("aBriefDescriptionOfTheGoal")}
               multiline
-              rows={4}
+              rows={2}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -158,7 +158,7 @@ export default function EditGoalDialog({
               }
             />
 
-            <div className="space-y-2">
+            <div className="space-y-1">
               <Label>{t("priority")}</Label>
 
               <Select

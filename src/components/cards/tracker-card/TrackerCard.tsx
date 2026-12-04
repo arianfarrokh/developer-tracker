@@ -478,7 +478,7 @@ export function TrackerCard({
 
           {workItemsEditMode ? (
             <div
-              className="flex items-center gap-1.5 rounded-xl border border-primary/70 bg-background/85 p-2 shadow-[0_0_16px_color-mix(in_oklch,var(--primary)_25%,transparent)] ring-1 ring-primary/20"
+              className="flex items-center gap-1.5 rounded-lg border border-primary/70 bg-background/85 p-1 shadow-[0_0_16px_color-mix(in_oklch,var(--primary)_25%,transparent)] ring-1 ring-primary/20"
               dir="rtl"
             >
               <Input
@@ -493,7 +493,7 @@ export function TrackerCard({
                     handleCreateItem();
                   }
                 }}
-                className="h-8 min-w-0 flex-1 border-0 bg-transparent px-2 text-sm shadow-none focus-visible:ring-0"
+                className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm shadow-none focus-visible:ring-0"
               />
               <DatePicker
                 date={newItemDate}
@@ -503,7 +503,7 @@ export function TrackerCard({
               <Button
                 type="button"
                 size="icon-xs"
-                className="size-8 rounded-lg shadow-sm"
+                className="size-7 rounded-md shadow-sm"
                 onClick={handleCreateItem}
                 disabled={!newItemTitle.trim() || isSavingChanges}
                 aria-label={labels.addWorkItem}
@@ -567,7 +567,7 @@ export function TrackerCard({
                               }
                             }}
                             disabled={isSavingChanges}
-                            className="h-8 min-w-0 flex-1 text-sm"
+                            className="min-w-0 flex-1 text-sm"
                           />
                           <DatePicker
                             date={editItemDate}
@@ -608,7 +608,7 @@ export function TrackerCard({
                           placeholder={labels.workItemDescriptionPlaceholder}
                           disabled={isSavingChanges}
                           rows={2}
-                          className="min-h-[3.25rem] resize-none border-border/70 bg-background/80 text-sm"
+                          className="resize-none border-border/70 bg-background/80 text-sm"
                         />
                       </li>
                     );

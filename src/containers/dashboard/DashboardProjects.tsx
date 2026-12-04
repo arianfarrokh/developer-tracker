@@ -59,7 +59,7 @@ export function DashboardProjects({ projects, loading, failed }: {
               setStatus(event.target.value);
               setPage(1);
             }}
-            className="h-8 max-w-full rounded-lg border border-input bg-muted px-2 text-sm text-foreground focus-visible:outline focus-visible:outline-ring"
+            className="h-7 max-w-full rounded-md border border-input bg-muted px-2 text-sm text-foreground focus-visible:outline focus-visible:outline-ring"
           >
             <option value="">{t("allStatuses")}</option>
             {Object.entries(projectStatuses).map(([key, { label }]) => (

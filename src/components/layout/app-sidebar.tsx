@@ -130,7 +130,7 @@ export function AppSidebar() {
               aria-keyshortcuts="/"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="h-9 w-full rounded-lg border border-transparent bg-transparent ps-8 pe-9 text-sm text-sidebar-foreground outline-none placeholder:text-muted-foreground hover:bg-muted focus:border-sidebar-border focus:bg-background focus-visible:ring-1 focus-visible:ring-sidebar-ring"
+              className="h-7 w-full rounded-md border border-transparent bg-transparent ps-8 pe-9 text-sm text-sidebar-foreground outline-none placeholder:text-muted-foreground hover:bg-muted focus:border-sidebar-border focus:bg-background focus-visible:ring-1 focus-visible:ring-sidebar-ring"
             />
             {!query && (
               <kbd aria-hidden="true" className="pointer-events-none absolute end-2.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded border border-sidebar-border bg-muted font-mono text-xs text-muted-foreground">

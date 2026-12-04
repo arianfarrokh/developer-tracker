@@ -98,7 +98,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
+        <div className="space-y-3 py-3">
           {/* Date Display */}
           <div className="bg-muted p-3 rounded-lg">
             <p className="text-sm text-muted-foreground">{t("selectedDate")}</p>
@@ -109,7 +109,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           </div>
 
           {/* Title */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <Label htmlFor="title">{t("eventTitle")}</Label>
             <Input
               id="title"
@@ -120,14 +120,14 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           </div>
 
           {/* Description */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <Label htmlFor="description">{t("description")}</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t("additionalDescriptionOptional")}
-              rows={3}
+              rows={2}
             />
           </div>
 
@@ -140,7 +140,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           {/* Time Selection */}
           {!isAllDay && (
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label htmlFor="start-time">{t("startTime")}</Label>
                 <div className="relative">
                   <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -153,7 +153,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
                   />
                 </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label htmlFor="end-time">{t("endTime")}</Label>
                 <div className="relative">
                   <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -170,7 +170,7 @@ export function EventModal({ onClose, onSave, selectedDate, editingEvent, select
           )}
 
           {/* Category */}
-          <div className="space-y-2">
+          <div className="space-y-1">
             <Label>{t("category")}</Label>
             <Select items={EVENT_CATEGORIES} value={category} onValueChange={(value) => setCategory(value ?? "personal")}>
               <SelectTrigger>
