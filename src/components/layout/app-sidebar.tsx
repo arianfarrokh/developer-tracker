@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   CalendarIcon,
-  CodeXmlIcon,
   FolderKanbanIcon,
   LayoutDashboardIcon,
   PanelRightCloseIcon,
@@ -99,13 +98,20 @@ export function AppSidebar() {
           <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
             <Link
               href="/dashboard"
+              aria-label="Developer Tracker"
               onNavigate={handleNavigation}
-              className="flex min-w-0 items-center gap-2 rounded-lg text-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden"
+              className="group/brand flex min-w-0 items-center gap-2.5 rounded-lg text-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:hidden"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <CodeXmlIcon className="size-4" aria-hidden="true" />
+              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl border border-primary-light/35 bg-primary-muted transition-colors group-hover/brand:border-primary-light/70">
+                <span className="relative flex h-4 w-5 items-end justify-center gap-0.5 pb-0.5 before:absolute before:left-0 before:top-1/2 before:size-1.5 before:-translate-y-1/2 before:rotate-45 before:border-b before:border-l before:border-primary-light after:absolute after:right-0 after:top-1/2 after:size-1.5 after:-translate-y-1/2 after:rotate-45 after:border-t after:border-r after:border-primary-light">
+                  <span className="h-1 w-0.5 rounded-full bg-primary-light" />
+                  <span className="h-2 w-0.5 rounded-full bg-primary-light" />
+                  <span className="h-3 w-0.5 rounded-full bg-primary-light" />
+                </span>
               </span>
-              <span dir="ltr" className="truncate text-sm font-semibold">Developer Tracker</span>
+              <span dir="ltr" className="truncate pe-0.5 text-[0.875rem] leading-none font-medium tracking-tight">
+                Developer <span className="font-bold italic text-primary-light">Tracker</span>
+              </span>
             </Link>
             <Button
               type="button"

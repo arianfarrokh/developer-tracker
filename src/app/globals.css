@@ -35,6 +35,10 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-hover-foreground: var(--primary-hover-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-primary-muted: var(--primary-muted);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -52,12 +56,16 @@
 }
 
 :root {
-  --background: #0c0c0c;
+  --background: #08081B;
   --foreground: #ededed;
-  --card: #171717;
+  --card: #12121F;
   --popover: #1c1c1c;
-  --primary: #e8e8e8;
-  --primary-foreground: #171717;
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --primary-light: #A78BFA;
+  --primary-muted: #211B39;
+  --primary-foreground: var(--background);
+  --primary-hover-foreground: var(--foreground);
   --secondary: #222222;
   --muted: #202020;
   --muted-foreground: #a3a3a3;
@@ -65,7 +73,7 @@
   --destructive: #eb8290;
   --border: #2b2b2b;
   --input: #383838;
-  --ring: #898989;
+  --ring: var(--primary-light);
   --success: #7cc6a0;
   --warning: #d9b469;
   --info: #77bed0;

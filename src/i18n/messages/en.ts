@@ -78,6 +78,7 @@ export const en = {
   archived: "Archived",
   archived2: "Archived",
   automatic: "Automatic",
+  automaticProjectProgressStartsAtZero: "Automatic projects start at 0%. Choose Manual to enter a starting percentage.",
   availableToCheckIn: "Available to check in",
   azar: "Azar",
   backgroundColor: "Background color",

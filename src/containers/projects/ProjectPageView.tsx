@@ -58,7 +58,7 @@ export default function ProjectsPageView() {
   }
 
   return (
-    <div className="space-y-8 px-10">
+    <div className="@container mx-auto w-full max-w-7xl min-w-0 space-y-5 sm:space-y-7">
       <ProjectHeader
         projects={projects}
         setIsCreateModalOpen={setIsCreateModalOpen}
@@ -67,7 +67,7 @@ export default function ProjectsPageView() {
       {projects.length === 0 ? (
         <EmptyProjectsState setIsCreateModalOpen={setIsCreateModalOpen} />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 @[36rem]:grid-cols-2 @[56rem]:grid-cols-3">
           {sortedProjects.map((project) => (
             <MainCard
               key={project.id}
@@ -76,6 +76,7 @@ export default function ProjectsPageView() {
               title={project.name}
               description={project.description}
               progress={project.progress}
+              progressMode={project.progressMode}
               active={project.projectStatus}
               technologies={project.tecknologies}
               color={project.color}

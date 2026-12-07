@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Plus, Pin } from "lucide-react";
 import { createProjectMutation } from "../graphql/mutation";
@@ -30,7 +29,7 @@ const initialValues: createProjectInputType = {
   color: "#8B5CF6",
   tecknologies: [],
   progress: 0,
-  progressMode: "AUTOMATIC",
+  progressMode: "MANUAL",
   projectStatus: "ACTIVE",
   isPinned: false,
 };
@@ -94,6 +93,7 @@ export function AddProjectDialog({
       }
     },
   });
+  const isAutomaticProgress = formik.values.progressMode === "AUTOMATIC";
 
   const handleAddTechnology = () => {
     const technology = technologyInput.trim();
@@ -282,28 +282,42 @@ export function AddProjectDialog({
                   <Label htmlFor="project-progress">{t("progressPercentage")}</Label>
                   <div className="relative">
                     <Input
-                      id="progress"
+                      id="project-progress"
                       name="progress"
                       onChange={formik.handleChange}
                       value={formik.values.progress}
                       type="number"
                       min={0}
                       max={100}
+                      disabled={isAutomaticProgress}
+                      aria-describedby={isAutomaticProgress ? "automatic-progress-hint" : undefined}
                       className="pe-9"
                     />
                     <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                       %
                     </span>
                   </div>
+                  {isAutomaticProgress && (
+                    <p id="automatic-progress-hint" className="text-xs text-muted-foreground">
+                      {t("automaticProjectProgressStartsAtZero")}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="progress-mode">{t("progressMode")}</Label>
                   <select
-                    id="progressMode"
+                    id="progress-mode"
                     name="progressMode"
                     value={formik.values.progressMode}
-                    onChange={formik.handleChange}
+                    onChange={(event) => {
+                      const progressMode = event.currentTarget.value === "AUTOMATIC" ? "AUTOMATIC" : "MANUAL";
+                      void formik.setValues((values) => ({
+                        ...values,
+                        progressMode,
+                        progress: progressMode === "AUTOMATIC" ? 0 : values.progress,
+                      }));
+                    }}
                     className={selectClassName}
                   >
                     <option value="AUTOMATIC">{t("automatic")}</option>
@@ -333,7 +347,7 @@ export function AddProjectDialog({
                 className={cn(
                   "flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors",
                   formik.values.isPinned
-                    ? "border-primary/40 bg-primary/5"
+                    ? "border-primary/40 bg-primary-muted"
                     : "border-border hover:bg-muted/40",
                 )}
               >

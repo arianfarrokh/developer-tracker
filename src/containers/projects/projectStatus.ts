@@ -11,5 +11,5 @@ export const projectStatuses = {
 export function getProjectStatus(status = "ACTIVE") {
   return Object.hasOwn(projectStatuses, status)
     ? projectStatuses[status as ProjectStatusEnum]
-    : { label: status, className: "border-primary/30 bg-primary/10 text-primary" };
+    : { label: status, className: "border-primary/30 bg-primary-muted text-primary-light" };
 }

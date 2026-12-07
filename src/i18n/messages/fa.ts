@@ -76,6 +76,7 @@ export const fa = {
   archived: "بایگانی‌شده",
   archived2: "بایگانی",
   automatic: "خودکار",
+  automaticProjectProgressStartsAtZero: "پیشرفت پروژه‌های خودکار از ۰٪ شروع می‌شود. برای وارد کردن درصد اولیه، حالت دستی را انتخاب کنید.",
   availableToCheckIn: "قابل ثبت",
   azar: "آذر",
   backgroundColor: "رنگ پس‌زمینه",

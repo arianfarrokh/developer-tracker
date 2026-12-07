@@ -347,7 +347,7 @@ export function EditProjectDialog({
                 className={cn(
                   "flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors",
                   formik.values.isPinned
-                    ? "border-primary/40 bg-primary/5"
+                    ? "border-primary/40 bg-primary-muted"
                     : "border-border hover:bg-muted/40",
                 )}
               >

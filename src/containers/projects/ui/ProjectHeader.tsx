@@ -1,7 +1,7 @@
 import { translate as t } from "@/i18n";
-import { Button } from "@base-ui/react";
-import { FolderKanban, PlusIcon } from "lucide-react";
-import React, { Dispatch, SetStateAction } from "react";
+import { Button } from "@/components/ui/button";
+import { PlusIcon } from "lucide-react";
+import type { Dispatch, SetStateAction } from "react";
 
 type Props = {
   setIsCreateModalOpen: Dispatch<SetStateAction<boolean>>;
@@ -10,14 +10,10 @@ type Props = {
 
 export default function ProjectHeader({setIsCreateModalOpen, projects}: Props) {
   return (
-    <header className="flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
-      <div className="space-y-1">
-        <div className="flex items-center gap-2 text-primary">
-          <FolderKanban className="size-5" aria-hidden />
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{t("dashboard")}</span>
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("myProjects")}</h1>
-        <p className="text-sm text-muted-foreground">
+    <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+      <div className="min-w-0 space-y-2">
+        <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{t("myProjects")}</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {projects.length > 0
             ? t("projectSummary", projects.length)
             : t("createYourFirstProjectToOrganizeYour")}
@@ -25,10 +21,13 @@ export default function ProjectHeader({setIsCreateModalOpen, projects}: Props) {
       </div>
 
       <Button
+        type="button"
         onClick={() => setIsCreateModalOpen(true)}
-        className="shrink-0 gap-2 shadow-sm"
+        className="h-10 gap-2 self-start px-4 font-semibold sm:self-auto"
       >
-        <PlusIcon className="size-4" />{t("newProject")}</Button>
+        <PlusIcon className="size-4" aria-hidden />
+        {t("newProject")}
+      </Button>
     </header>
   );
 }
