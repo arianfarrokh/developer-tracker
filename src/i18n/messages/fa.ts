@@ -1,4 +1,12 @@
 export const fa = {
+  siteOverviewLink: "درباره Developer Tracker",
+  siteOverviewTitle: "پیگیری پروژه‌ها و وظایف برای توسعه‌دهندگان",
+  siteDescription: "با Developer Tracker پروژه‌های نرم‌افزاری، وظایف، اهداف، عادت‌ها و یادداشت‌هایتان را در یک محیط کاری مدیریت کنید.",
+  siteProjectsAndGoals: "پروژه‌ها و اهداف",
+  siteProjectsDescription: "وضعیت و پیشرفت پروژه‌ها را پیگیری کنید و اهداف را به کارهای قابل انجام تقسیم کنید.",
+  siteCalendarAndHabits: "تقویم و عادت‌ها",
+  siteCalendarDescription: "کارهای پیش رو را در تقویم برنامه‌ریزی کنید و عادت‌های تکرارشونده را پیگیری کنید.",
+  siteNotesDescription: "یادداشت‌های فنی و ایده‌هایتان را هنگام کار ثبت کنید.",
   accountMenu: "منوی حساب کاربری",
   accountProfile: "پروفایل",
   accountSignOut: "خروج",

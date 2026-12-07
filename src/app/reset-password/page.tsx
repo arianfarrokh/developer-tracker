@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PasswordResetForm } from "@/components/auth/password-reset-form";
+import { translate as t } from "@/i18n";
 
 export const metadata: Metadata = {
+  title: t("authResetPassword"),
   referrer: "no-referrer",
   robots: { index: false, follow: false },
 };

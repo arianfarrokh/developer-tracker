@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { DirectionProvider } from "@/components/ui/direction";
 import { direction, locale, translate } from "@/i18n";
+import { siteOrigin } from "@/lib/site-url";
 import "./globals.css";
 
 const fontSans = localFont({
@@ -18,8 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Developer Tracker",
-  description: translate("taskAndProjectSummary"),
+  metadataBase: siteOrigin ? new URL(siteOrigin) : undefined,
+  title: { default: "Developer Tracker", template: "%s | Developer Tracker" },
+  description: translate("siteDescription"),
 };
 
 export default function RootLayout({

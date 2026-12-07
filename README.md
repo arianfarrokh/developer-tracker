@@ -26,6 +26,10 @@ The app defaults to Persian (`fa`, right-to-left). Set `NEXT_PUBLIC_APP_LOCALE=e
 
 Use `useTranslation()` in React components and `translate()` in shared helpers. Add matching keys to `src/i18n/messages/fa.ts` and `src/i18n/messages/en.ts`. Interpolated messages use numbered placeholders, such as `{0}` for the first value passed after the key.
 
+## Public search metadata
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before building. The public overview is available at `/about`. Next.js uses that origin for the page's canonical URL, Open Graph URL, and sitemap. Dashboard and account pages emit `noindex`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

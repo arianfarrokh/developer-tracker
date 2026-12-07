@@ -187,6 +187,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             <Link href="/forgot-password">{t("authForgotPassword")}</Link>
           </p>
         )}
+        <p className={styles.recoveryPrompt}>
+          <Link href="/about">{t("siteOverviewLink")}</Link>
+        </p>
       </section>
     </main>
   );
